@@ -104,7 +104,7 @@ export const SolarisLogo: React.FC<SolarisLogoProps> = ({
           </div>
           {showTagline && (
             <span className="text-[9px] text-slate-500 dark:text-slate-400 font-semibold tracking-tight uppercase mt-1">
-              Harnessing Uganda’s Sunshine • Powering Tomorrow’s Institutions
+              Flagship Solar Energy Programme • Genivert Systems Limited
             </span>
           )}
         </div>

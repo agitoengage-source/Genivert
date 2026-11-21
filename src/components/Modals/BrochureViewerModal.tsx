@@ -30,16 +30,17 @@ export const BrochureViewerModal: React.FC<BrochureViewerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-      <div className="relative w-full max-w-3xl bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 my-8 overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#171A1D]/80 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-3xl bg-white rounded-[10px] shadow-2xl border border-[#E5E7E9] my-8 overflow-hidden">
         {/* Header */}
-        <div className="bg-slate-900 p-6 text-white flex items-center justify-between border-b border-slate-800">
+        <div className="bg-[#171A1D] p-6 text-white flex items-center justify-between border-b border-[#2B3035] relative">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C8102E] via-[#F57C00] to-[#D9A441]" />
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-blue-600/20 text-blue-400 rounded-xl border border-blue-500/30">
+            <div className="p-2.5 bg-[#2B3035] text-[#F57C00] rounded-[6px] border border-slate-700">
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-[#F57C00] uppercase tracking-wider block">
                 {document.category} Document • {document.fileSize}
               </span>
               <h3 className="text-lg font-bold text-white line-clamp-1">{document.title}</h3>
@@ -47,7 +48,7 @@ export const BrochureViewerModal: React.FC<BrochureViewerModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-[6px] bg-[#2B3035] hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -55,14 +56,14 @@ export const BrochureViewerModal: React.FC<BrochureViewerModalProps> = ({
 
         {/* Preview Container */}
         <div className="p-6 md:p-8 space-y-6">
-          <div className="bg-slate-50 dark:bg-slate-950 p-6 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 space-y-4">
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-4 flex justify-between items-center">
+          <div className="bg-[#F3F5F6] p-6 rounded-[8px] border border-[#E5E7E9] text-[#171A1D] space-y-4">
+            <div className="border-b border-[#E5E7E9] pb-4 flex justify-between items-center">
               <div>
-                <span className="text-xs text-slate-500 font-mono">GENIVERT DOC REF: {document.id.toUpperCase()}-2026</span>
-                <h4 className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">{COMPANY_DETAILS.name}</h4>
-                <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">{COMPANY_DETAILS.statement}</p>
+                <span className="text-xs text-[#4B535A] font-mono">GENIVERT DOC REF: {document.id.toUpperCase()}-2026</span>
+                <h4 className="text-xl font-bold text-[#171A1D] mt-0.5">{COMPANY_DETAILS.name}</h4>
+                <p className="text-xs text-[#C8102E] font-medium">{COMPANY_DETAILS.statement}</p>
               </div>
-              <div className="text-right text-xs text-slate-500">
+              <div className="text-right text-xs text-[#4B535A]">
                 <span>Kampala, Uganda</span>
                 <br />
                 <span>{document.pages} Pages • Technical Brief</span>
@@ -70,31 +71,31 @@ export const BrochureViewerModal: React.FC<BrochureViewerModalProps> = ({
             </div>
 
             <div className="space-y-3">
-              <h5 className="font-bold text-slate-900 dark:text-white text-base">Executive Document Summary</h5>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <h5 className="font-bold text-[#171A1D] text-base">Executive Document Summary</h5>
+              <p className="text-sm text-[#4B535A] leading-relaxed font-normal">
                 {document.description}
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
-                <div className="bg-white dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-800">
-                  <span className="text-slate-500 block">Target Audience:</span>
-                  <strong className="text-slate-800 dark:text-slate-200">Universities, Hospitals, Hotels & Industrial Clients</strong>
+                <div className="bg-white p-3 rounded-[6px] border border-[#E5E7E9]">
+                  <span className="text-[#4B535A] block">Target Audience:</span>
+                  <strong className="text-[#171A1D]">Universities, Hospitals, Hotels & Industrial Clients</strong>
                 </div>
-                <div className="bg-white dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-800">
-                  <span className="text-slate-500 block">Engineering Standards:</span>
-                  <strong className="text-slate-800 dark:text-slate-200">IEC, IEEE, ERA & UNBS Certified</strong>
+                <div className="bg-white p-3 rounded-[6px] border border-[#E5E7E9]">
+                  <span className="text-[#4B535A] block">Engineering Standards:</span>
+                  <strong className="text-[#171A1D]">IEC, IEEE, ERA & UNBS Certified</strong>
                 </div>
               </div>
             </div>
 
-            <div className="pt-2 text-xs text-slate-500 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-              <span>Official Publication of Genivert Systems Ltd & Ad Imperium Solaris</span>
-              <span>Email: {COMPANY_DETAILS.email}</span>
+            <div className="pt-2 text-xs text-[#4B535A] border-t border-[#E5E7E9] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span>Official Publication · www.{COMPANY_DETAILS.domain}</span>
+              <span>General: {COMPANY_DETAILS.email} • Solar: {COMPANY_DETAILS.solarEmail}</span>
             </div>
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-            <div className="flex items-center gap-2 text-xs text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <div className="flex items-center gap-2 text-xs text-[#4B535A]">
+              <ShieldCheck className="w-4 h-4 text-[#2E7D32]" />
               <span>Verified PDF Engineering Document. Free for institutional download.</span>
             </div>
 
@@ -102,7 +103,7 @@ export const BrochureViewerModal: React.FC<BrochureViewerModalProps> = ({
               <button
                 onClick={handleDownload}
                 disabled={downloading}
-                className="w-full sm:w-auto px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl transition-all shadow flex items-center justify-center gap-2 text-sm cursor-pointer"
+                className="w-full sm:w-auto btn-primary py-3 px-6 rounded-[6px] transition-all shadow-sm flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
               >
                 {downloading ? (
                   <span>Preparing Print PDF...</span>

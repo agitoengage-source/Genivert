@@ -50,30 +50,30 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-slate-900 text-white shadow-xl border-b border-slate-800">
-      {/* Top Corporate Contact Bar */}
-      <div className="bg-slate-950 text-slate-300 text-xs border-b border-slate-800/80 py-2 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full bg-white shadow-sm border-b border-[#E5E7E9]">
+      {/* Top Corporate Engineering Bar */}
+      <div className="bg-[#171A1D] text-[#F3F5F6] text-xs border-b border-[#2B3035] py-2 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <span className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
-              <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-              <span className="hidden sm:inline">Kampala, Uganda | East Africa</span>
+            <span className="flex items-center gap-1.5 text-slate-300">
+              <MapPin className="w-3.5 h-3.5 text-[#C8102E] shrink-0" />
+              <span className="hidden sm:inline">Plot 679 Block 1-4 Mengo Hill, Kampala, Uganda</span>
               <span className="sm:hidden">Kampala, UG</span>
             </span>
 
             <a
               href={`mailto:${COMPANY_DETAILS.email}`}
-              className="flex items-center gap-1.5 text-slate-300 hover:text-amber-400 transition-colors font-mono"
+              className="flex items-center gap-1.5 text-slate-300 hover:text-[#F57C00] transition-colors font-mono"
             >
-              <Mail className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <Mail className="w-3.5 h-3.5 text-[#F57C00] shrink-0" />
               <span>{COMPANY_DETAILS.email}</span>
             </a>
 
             <a
               href={`tel:${COMPANY_DETAILS.phonePrimary}`}
-              className="hidden md:flex items-center gap-1.5 text-slate-300 hover:text-blue-400 transition-colors font-medium"
+              className="hidden md:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors font-medium"
             >
-              <Phone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <Phone className="w-3.5 h-3.5 text-[#D9A441] shrink-0" />
               <span>{COMPANY_DETAILS.phonePrimary}</span>
             </a>
           </div>
@@ -81,46 +81,48 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={() => handleNavClick('solaris')}
-              className="flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 rounded border border-amber-500/30 font-semibold text-[11px] transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#F57C00]/15 hover:bg-[#F57C00]/30 text-[#F57C00] hover:text-white rounded border border-[#F57C00]/40 font-semibold text-[11px] transition-all cursor-pointer"
             >
-              <Sun className="w-3.5 h-3.5 text-amber-400" />
-              <span>Solar Transformation Division</span>
+              <Sun className="w-3.5 h-3.5 text-[#F57C00]" />
+              <span>AD IMPERIUM SOLARIS</span>
             </button>
 
             <span className="hidden lg:inline text-slate-600">|</span>
 
             <span className="hidden lg:flex items-center gap-1 text-[11px] text-slate-400">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C8102E]" />
               <span>ERA Class A Certified</span>
             </span>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      {/* Main Navigation Bar (Clean White Background, Charcoal Text, Red Active & CTA) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         {/* Brand Logo */}
-        <div onClick={() => handleNavClick('home')}>
-          <GenivertLogo variant="light" className="h-10 w-10" />
+        <div onClick={() => handleNavClick('home')} className="shrink-0">
+          <GenivertLogo variant="dark" className="h-10 w-10" />
         </div>
 
         {/* Desktop Navigation Menu */}
         <nav className="hidden xl:flex items-center gap-1 lg:gap-1.5">
           {navLinks.map((item) => {
-            const isActive = activeRoute === item.route;
+            const isActive =
+              activeRoute === item.route ||
+              (item.route === 'solaris' && activeRoute === 'bamutakudde');
 
             if (item.highlight) {
               return (
                 <button
                   key={item.route}
                   onClick={() => handleNavClick(item.route)}
-                  className={`px-3 py-2 rounded-lg font-extrabold text-xs tracking-wider uppercase transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-2 rounded-[6px] font-bold text-xs tracking-wider uppercase transition-all flex items-center gap-1.5 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 shadow-md scale-105'
-                      : 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/40'
+                      ? 'bg-[#F57C00] text-white shadow-sm'
+                      : 'bg-[#F57C00]/10 hover:bg-[#F57C00] hover:text-white text-[#D96800] border border-[#F57C00]/30'
                   }`}
                 >
-                  <Sun className="w-3.5 h-3.5 text-amber-300" />
+                  <Sun className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
                 </button>
               );
@@ -130,10 +132,10 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={item.route}
                 onClick={() => handleNavClick(item.route)}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`relative px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer rounded-[4px] ${
                   isActive
-                    ? 'bg-blue-600 text-white font-bold'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/80'
+                    ? 'text-[#C8102E] font-bold bg-[#C8102E]/5 after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[2px] after:bg-[#C8102E]'
+                    : 'text-[#171A1D] hover:text-[#C8102E] hover:bg-[#F3F5F6]'
                 }`}
               >
                 {item.label}
@@ -142,13 +144,13 @@ export const Header: React.FC<HeaderProps> = ({
           })}
         </nav>
 
-        {/* Right CTA Button */}
+        {/* Right CTA Button (Primary Brand Red, 6px radius) */}
         <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={onRequestAssessment}
-            className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg shadow-lg hover:shadow-blue-500/20 transition-all flex items-center gap-2 border border-blue-400/30 cursor-pointer"
+            className="bg-[#C8102E] hover:bg-[#A80D26] text-white font-semibold text-xs uppercase tracking-wider py-2.5 px-4 rounded-[6px] shadow-sm hover:shadow transition-all flex items-center gap-2 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
           >
-            <Zap className="w-4 h-4 text-amber-300" />
+            <Zap className="w-4 h-4 text-[#D9A441]" />
             <span>Request Assessment</span>
           </button>
         </div>
@@ -157,15 +159,15 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex xl:hidden items-center gap-2">
           <button
             onClick={onRequestAssessment}
-            className="sm:hidden px-2.5 py-1.5 bg-blue-600 text-white font-bold text-[11px] rounded flex items-center gap-1"
+            className="sm:hidden px-3 py-1.5 bg-[#C8102E] text-white font-bold text-[11px] rounded-[6px] flex items-center gap-1"
           >
-            <Zap className="w-3.5 h-3.5 text-amber-300" />
+            <Zap className="w-3.5 h-3.5 text-[#D9A441]" />
             <span>Audit</span>
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-slate-300 hover:text-white bg-slate-800 rounded-lg cursor-pointer"
+            className="p-2 text-[#171A1D] hover:text-[#C8102E] bg-[#F3F5F6] rounded-[6px] cursor-pointer"
             aria-label="Toggle Mobile Menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -173,13 +175,16 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
+      {/* Genivert Signature Accent Line (Thin visual ribbon: Red -> Orange -> Gold) */}
+      <div className="genivert-signature-line w-full" />
+
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-slate-950 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2 animate-fadeIn">
-          <div className="p-3 bg-slate-900 rounded-lg mb-3 border border-slate-800 flex items-center justify-between">
-            <SolarisLogo size="sm" variant="light" />
-            <span className="text-[10px] text-amber-400 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 uppercase">
-              Solar Division
+        <div className="xl:hidden bg-white border-b border-[#E5E7E9] px-4 pt-3 pb-6 space-y-2 animate-fadeIn shadow-lg">
+          <div className="p-3 bg-[#F3F5F6] rounded-[6px] mb-3 border border-[#E5E7E9] flex items-center justify-between">
+            <SolarisLogo size="sm" variant="dark" />
+            <span className="text-[10px] text-[#F57C00] font-bold bg-[#F57C00]/10 px-2 py-0.5 rounded border border-[#F57C00]/30 uppercase">
+              Solar Programme
             </span>
           </div>
 
@@ -192,7 +197,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button
                     key={item.route}
                     onClick={() => handleNavClick(item.route)}
-                    className="w-full text-left px-4 py-3 rounded-lg font-bold text-sm bg-gradient-to-r from-amber-500 to-orange-600 text-slate-950 flex items-center justify-between"
+                    className="w-full text-left px-4 py-3 rounded-[6px] font-bold text-sm bg-[#F57C00] text-white flex items-center justify-between"
                   >
                     <span className="flex items-center gap-2">
                       <Sun className="w-4 h-4" />
@@ -207,10 +212,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   key={item.route}
                   onClick={() => handleNavClick(item.route)}
-                  className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-2.5 rounded-[6px] text-sm font-semibold transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-blue-600 text-white font-bold'
-                      : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+                      ? 'bg-[#C8102E] text-white font-bold'
+                      : 'text-[#171A1D] hover:bg-[#F3F5F6] hover:text-[#C8102E]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -219,23 +224,23 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </div>
 
-          <div className="pt-3 border-t border-slate-800 space-y-2">
+          <div className="pt-3 border-t border-[#E5E7E9] space-y-2">
             <button
               onClick={() => {
                 onRequestAssessment();
                 setMobileMenuOpen(false);
               }}
-              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm shadow-md"
+              className="w-full bg-[#C8102E] hover:bg-[#A80D26] text-white font-bold py-3 rounded-[6px] flex items-center justify-center gap-2 text-sm shadow-sm"
             >
-              <Zap className="w-4 h-4 text-amber-300" />
+              <Zap className="w-4 h-4 text-[#D9A441]" />
               <span>Request Energy Assessment</span>
             </button>
 
             <a
               href={`mailto:${COMPANY_DETAILS.email}`}
-              className="w-full bg-slate-900 hover:bg-slate-800 text-slate-300 font-medium py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs border border-slate-800"
+              className="w-full bg-[#171A1D] hover:bg-[#2B3035] text-[#F3F5F6] font-medium py-2.5 rounded-[6px] flex items-center justify-center gap-2 text-xs border border-[#2B3035]"
             >
-              <Mail className="w-4 h-4 text-amber-400" />
+              <Mail className="w-4 h-4 text-[#F57C00]" />
               <span>{COMPANY_DETAILS.email}</span>
             </a>
           </div>

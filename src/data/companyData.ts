@@ -1,24 +1,127 @@
 import {
   ServiceItem,
   SolarisSolution,
+  SolarisPillar,
   IndustrySector,
   ProjectCaseStudy,
   ResourceDocument
 } from '../types';
+import pillarEducationImg from '../assets/images/pillar_education_solar_1795241476416.jpg';
+import pillarHospitalityImg from '../assets/images/pillar_hospitality_solar_1795241476213.jpg';
+import pillarPetroleumImg from '../assets/images/pillar_petroleum_solar_1795241475926.jpg';
+import pillarIndustrialImg from '../assets/images/pillar_industrial_solar_1795241476727.jpg';
+
+export const BAMUTAKUDDE_MEDIA = {
+  nightHero: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55_ba9eee54.jpeg',
+  nightWide: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55__1__3ff3d65e.jpeg',
+  nightPerimeter: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.56_19e2fbaf.jpeg',
+  nightRoad: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.56__1__01ae543b.jpeg',
+  gallery: [
+    {
+      src: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55_ba9eee54.jpeg',
+      alt: 'Solar street lights illuminating the main road in Bamutakudde Model Village at night',
+      caption: 'Solar street lights illuminating Bamutakudde Model Village at night following the commissioning of the first 12 lights.'
+    },
+    {
+      src: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.56_19e2fbaf.jpeg',
+      alt: 'Illuminated residential perimeter and village roadway in Bamutakudde at night',
+      caption: 'Bright solar illumination extending along residential compounds and evening walkways in Bamutakudde.'
+    },
+    {
+      src: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.56__1__01ae543b.jpeg',
+      alt: 'Row of commissioned solar street lights shining down Bamutakudde community road',
+      caption: 'Multiple solar street light poles in operation across the village corridor, improving visibility after dark.'
+    },
+    {
+      src: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55__1__3ff3d65e.jpeg',
+      alt: 'Night view of Bamutakudde Model Village road lit by AD IMPERIUM SOLARIS street lights',
+      caption: 'Phase 1 community lighting milestone in Bamutakudde Model Village, advancing toward the 50-light target.'
+    }
+  ]
+};
 
 export const COMPANY_DETAILS = {
   name: 'GENIVERT SYSTEMS LTD',
+  legalName: 'GENIVERT SYSTEMS LIMITED',
+  domain: 'genivertsystems.com',
+  websiteUrl: 'https://www.genivertsystems.com',
   division: 'AD IMPERIUM SOLARIS',
+  programmeDescription: "Genivert Systems' flagship solar energy programme, advancing solar solutions across five strategic market sectors.",
+  positioningStatement: 'Engineering Intelligent Power Solutions for a Reliable and Sustainable Future.',
+  campaignMessage: 'FIVE PILLARS. ONE ENGINEERING VISION.',
+  campaignSupportingMessage: 'Start with a Solar Readiness Assessment.',
   statement: 'Engineering Intelligent Power Solutions for a Reliable and Sustainable Future.',
-  brandMessage: 'Genivert Systems designs, installs, maintains, and manages intelligent electrical and energy infrastructure that keeps institutions powered, connected, efficient, and future-ready.',
-  tagline: 'Uganda & East Africa’s Institutional Power Engineering Partner',
+  brandMessage: 'Genivert Systems Limited designs, delivers and supports intelligent power, connectivity, and sustainable engineering solutions for institutions, businesses, industries, and communities.',
+  tagline: 'Engineering Intelligent Power Solutions for a Reliable and Sustainable Future.',
   email: 'genivertsystems@gmail.com',
+  solarEmail: 'solar@genivertsystems.com',
   phonePrimary: '+256 788 946795',
   phoneSecondary: '+256 788 946795',
   whatsappNumber: '256788946795',
   address: 'Plot 679 Block 1-4 Mengo Hill, Kampala, Uganda',
   poBox: 'P.O. Box, Kampala, Uganda',
   operatingHours: 'Mon - Fri: 8:00 AM - 6:00 PM | 24/7 Emergency Response Line',
+  brandVoice: {
+    aesthetic: 'Premium, trusted, technical',
+    toneOfVoice: 'Professional, consultative, technical, reliable, institutional',
+    valuesHeadline: 'We design, deliver and support intelligent engineering solutions that improve reliability, efficiency and sustainability for institutions, businesses and communities.'
+  },
+  brandPalette: [
+    {
+      name: 'Genivert Red',
+      hex: '#C8102E',
+      rgb: '200, 16, 46',
+      role: 'Primary Brand Identity, Key CTAs, Active Nav & Brand Lines'
+    },
+    {
+      name: 'Genivert Orange',
+      hex: '#F57C00',
+      rgb: '245, 124, 0',
+      role: 'Energy Accent, Solar Sections, Energy Statistics & Action'
+    },
+    {
+      name: 'Genivert Gold',
+      hex: '#D9A441',
+      rgb: '217, 164, 65',
+      role: 'Premium Accent, Project Milestones & Division Highlights'
+    },
+    {
+      name: 'Engineering Charcoal',
+      hex: '#171A1D',
+      rgb: '23, 26, 29',
+      role: 'Main Headings, Navigation, Dark Sections, Engineering Authority'
+    },
+    {
+      name: 'Graphite',
+      hex: '#2B3035',
+      rgb: '43, 48, 53',
+      role: 'Secondary Dark Sections, Technical Cards & Information Panels'
+    },
+    {
+      name: 'Light Engineering Grey',
+      hex: '#F3F5F6',
+      rgb: '243, 245, 246',
+      role: 'Alternating Sections, Service Backgrounds & Clean Forms'
+    },
+    {
+      name: 'Pure White',
+      hex: '#FFFFFF',
+      rgb: '255, 255, 255',
+      role: 'Main Canvas, Generous Negative Space & Technical Clarity'
+    },
+    {
+      name: 'Technical Blue (Secondary)',
+      hex: '#174A6E',
+      rgb: '23, 74, 110',
+      role: 'Data Visualization & Technical Telemetry Diagrams Only'
+    }
+  ],
+  brandTypography: {
+    primaryTypeface: 'Inter',
+    fallback: 'Arial, Helvetica, sans-serif',
+    style: 'Precision Engineered Modern Sans-Serif Hierarchy',
+    usage: 'H1, H2, H3, Body, Navigation, Buttons, Project Information, Forms'
+  },
   socials: {
     linkedin: 'https://www.linkedin.com/company/135275144/admin/dashboard/',
     youtube: 'https://www.youtube.com/@genivertsystems',
@@ -294,6 +397,135 @@ export const SOLARIS_SOLUTIONS: SolarisSolution[] = [
   }
 ];
 
+export const SOLARIS_PILLARS: SolarisPillar[] = [
+  {
+    id: 'village',
+    number: '01',
+    code: 'PILLAR 01 – VILLAGE',
+    sectorLabel: 'Village & Community',
+    title: 'Community Solar & Rural Infrastructure',
+    subtitle: 'Solar street and security lighting, community energy access, and solar-powered water systems.',
+    overview:
+      'Delivering dependable solar street and security lighting, community and household solar systems, and solar water pumping to improve evening safety and rural economic life.',
+    focusAreas: [
+      'Solar street and security lighting.',
+      'Community and household solar solutions.',
+      'Solar-powered water pumping.',
+      'Public and community infrastructure lighting.',
+      'Reliable, sustainable energy access.'
+    ],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55_ba9eee54.jpeg',
+    imageAlt: 'Solar street and security lighting illuminating Bamutakudde village streets in Uganda at night',
+    accentHex: '#F57C00',
+    assessmentSector: 'Pillar 01 – Village (Community Solar & Rural Infrastructure)',
+    storyRoute: 'bamutakudde',
+    storyLabel: 'Read Bamutakudde Village Story'
+  },
+  {
+    id: 'education',
+    number: '02',
+    code: 'PILLAR 02 – EDUCATION',
+    sectorLabel: 'Education & Campuses',
+    title: 'Solar Energy for Schools & Learning Institutions',
+    subtitle: 'Solar systems for schools in Uganda protecting classrooms, ICT labs, libraries, and dormitories.',
+    overview:
+      'Engineering solar hybrid power systems and critical-load backup for schools, colleges, and universities to eliminate disruption during teaching, study, and laboratory hours.',
+    focusAreas: [
+      'Solar hybrid power systems.',
+      'Classroom, laboratory and library power.',
+      'Dormitory and security lighting.',
+      'ICT and critical-load backup.',
+      'Campus-wide energy management.'
+    ],
+    image: pillarEducationImg,
+    imageAlt: 'Solar systems for schools in Uganda with rooftop solar PV panels installed on an academic campus building',
+    accentHex: '#C8102E',
+    assessmentSector: 'Pillar 02 – Education (Schools & Learning Institutions)'
+  },
+  {
+    id: 'hospitality',
+    number: '03',
+    code: 'PILLAR 03 – HOSPITALITY',
+    sectorLabel: 'Hospitality & Tourism',
+    title: 'Energy Resilience for Hotels & Tourism',
+    subtitle: 'Hotel solar power solutions combining quiet hybrid inverter backup, solar thermal water heating, and lighting.',
+    overview:
+      'Providing hotels, eco-resorts, and safari lodges with quiet hybrid inverter and battery storage systems, solar water heating, and seamless generator integration for continuous guest comfort.',
+    focusAreas: [
+      'Solar PV and battery storage.',
+      'Hybrid inverter systems.',
+      'Solar water heating.',
+      'Exterior and landscape lighting.',
+      'Generator integration and operational continuity.'
+    ],
+    image: pillarHospitalityImg,
+    imageAlt: 'Hotel solar power solutions illuminating an eco-resort and safari lodge in Uganda at twilight',
+    accentHex: '#D9A441',
+    assessmentSector: 'Pillar 03 – Hospitality (Hotels, Lodges & Tourism)'
+  },
+  {
+    id: 'petroleum',
+    number: '04',
+    code: 'PILLAR 04 – PETROLEUM',
+    sectorLabel: 'Petroleum & Forecourts',
+    title: 'Intelligent Energy Solutions for Fuel Stations',
+    subtitle: 'Petrol station solar systems keeping dispensers, POS terminals, CCTV, and forecourt lighting online.',
+    overview:
+      'Deploying hybrid inverter and backup power systems built for service stations to protect fuel dispensers, point-of-sale systems, CCTV security, and forecourt lighting around the clock.',
+    focusAreas: [
+      'Solar PV and battery energy storage.',
+      'Hybrid inverter systems.',
+      'Backup for dispensers, POS systems and CCTV.',
+      'Forecourt and security lighting.',
+      'Generator integration and intelligent power management.'
+    ],
+    image: pillarPetroleumImg,
+    imageAlt: 'Petrol station solar systems with canopy solar PV panels and bright LED forecourt lighting in Uganda',
+    accentHex: '#C8102E',
+    assessmentSector: 'Pillar 04 – Petroleum (Fuel & Petrol Stations)'
+  },
+  {
+    id: 'industrial',
+    number: '05',
+    code: 'PILLAR 05 – INDUSTRIAL',
+    sectorLabel: 'Commercial & Industrial',
+    title: 'Commercial & Industrial Energy Optimisation',
+    subtitle: 'Industrial solar power and battery storage integrated with power quality and generator control.',
+    overview:
+      'Supporting commercial solar Uganda facilities, processing mills, and warehouses with large-scale solar PV, battery storage, critical-load protection, and power quality optimisation.',
+    focusAreas: [
+      'Commercial and industrial solar PV.',
+      'Battery energy storage systems.',
+      'Critical-load backup.',
+      'Generator integration.',
+      'Power quality and energy optimisation.'
+    ],
+    image: pillarIndustrialImg,
+    imageAlt: 'Commercial solar Uganda industrial facility with large-scale rooftop solar PV and power infrastructure',
+    accentHex: '#171A1D',
+    assessmentSector: 'Pillar 05 – Industrial (Commercial & Industrial)'
+  }
+];
+
+export const SRA_ASSESSMENT_SCOPE: string[] = [
+  'Existing electrical infrastructure.',
+  'Electricity consumption and demand patterns.',
+  'Critical and essential loads.',
+  'Available roof, ground and installation space.',
+  'Solar generation suitability.',
+  'Existing generator, inverter and backup systems.',
+  'Potential system capacity and energy savings.',
+  'Recommended engineering solution.'
+];
+
+export const SRAR_REPORT_DELIVERABLES: string[] = [
+  'Site engineering findings & technical observations',
+  'Solar generation suitability & spatial layout assessment',
+  'Potential system configuration & storage sizing',
+  'Energy savings opportunities & operational continuity roadmap',
+  'Formal engineering recommendations from Genivert Systems Limited'
+];
+
 export const INDUSTRIES_SERVED: IndustrySector[] = [
   {
     id: 'education',
@@ -436,6 +668,28 @@ export const INDUSTRIES_SERVED: IndustrySector[] = [
 ];
 
 export const PROJECTS_PORTFOLIO: ProjectCaseStudy[] = [
+  {
+    id: 'bamutakudde-at-night',
+    title: 'BAMUTAKUDDE AT NIGHT — LIGHTING A VILLAGE OF HOPE',
+    clientCategory: 'COMMUNITY SOLAR / PROJECT IMPACT',
+    location: 'Bamutakudde Model Village, Uganda',
+    year: '2026',
+    date: 'November 8, 2026',
+    capacity: '12 / 50 Solar Street Lights',
+    summary: 'The first 12 solar street lights are shining in Bamutakudde Model Village. A community vision led by Chairman Solomon Serwanjja is taking shape, with 38 more lights needed to achieve the target of 50.',
+    challenge: 'Improving evening street visibility, community safety, and local economic activity across Bamutakudde Model Village through dependable community solar lighting.',
+    solutionProvided: 'Through AD IMPERIUM SOLARIS, Genivert Systems Limited is partnering with Chairman Solomon Serwanjja and the Bamutakudde village leadership team to advance a 50-light community solar street-lighting initiative—with the first 12 lights now commissioned and shining.',
+    results: [
+      '12 solar street lights commissioned and operational (24% of target)',
+      'Safer evening streets and extended hours for local community businesses',
+      '38 additional solar street lights remaining to reach the 50-light village target'
+    ],
+    tags: ['Community Solar', 'Solar Hybrid'],
+    image: '/assets/aistudio/WhatsApp_Image_2026-11-09_at_16.15.55_ba9eee54.jpeg',
+    featured: false,
+    storyRoute: 'bamutakudde',
+    ctaLabel: 'READ PROJECT STORY'
+  },
   {
     id: 'project-1',
     title: '220 kWp Institutional Solar Hybrid & 350 kWh LiFePO4 Battery Microgrid',

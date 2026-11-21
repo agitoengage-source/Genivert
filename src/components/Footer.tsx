@@ -25,158 +25,190 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment }) => {
   const seoKeywords = [
-    'Solar company Uganda',
-    'Hybrid solar systems Uganda',
-    'Solar energy solutions Kampala',
+    'Commercial solar Uganda',
+    'Solar systems for schools in Uganda',
+    'Hotel solar power solutions',
+    'Petrol station solar systems',
+    'Industrial solar power and battery storage',
+    'Solar readiness assessment Uganda',
+    'Hybrid inverter and backup power systems',
+    'Solar street and security lighting',
     'Electrical engineering Uganda',
-    'Generator maintenance Uganda',
-    'UPS solutions Uganda',
-    'Energy management systems Uganda',
-    'Solar for schools Uganda',
-    'Solar for hotels Uganda',
-    'Commercial solar East Africa'
+    'Generator maintenance & UPS Uganda'
   ];
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
-      {/* Top Pre-Footer Callout Bar */}
-      <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-slate-950 border-b border-slate-800 py-10 px-4 sm:px-6 lg:px-8">
+    <footer className="relative bg-[#171A1D] text-[#FFFFFF] border-t border-[#2B3035]">
+      {/* Genivert Signature Accent Line Above Footer (Section 35 & 42) */}
+      <div className="genivert-signature-line w-full" />
+
+      {/* Top Pre-Footer Engineering Callout Bar */}
+      <div className="bg-[#2B3035] border-b border-[#171A1D] py-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center lg:text-left">
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center justify-center lg:justify-start gap-1.5">
-              <Sun className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F57C00] flex items-center justify-center lg:justify-start gap-1.5">
+              <Sun className="w-4 h-4 text-[#F57C00]" />
               INSTITUTIONAL POWER TRANSFORMATION
             </span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white">
               Ready to Upgrade Your Institution's Power Infrastructure?
             </h3>
-            <p className="text-sm text-slate-400 max-w-2xl">
-              Talk directly with Genivert Systems electrical and solar engineers in Kampala for an engineering audit, load profiling, or solar feasibility analysis.
+            <p className="text-sm text-[#B9C0C5] max-w-2xl">
+              Consult directly with Genivert Systems electrical and solar engineers in Kampala for an engineering audit, load profiling, or solar feasibility analysis.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
             <button
               onClick={onRequestAssessment}
-              className="px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-slate-950 font-black rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
+              className="btn-primary text-xs uppercase tracking-wider py-3.5 px-6 rounded-[6px] cursor-pointer"
             >
-              <Zap className="w-4 h-4" />
+              <Zap className="w-4 h-4 text-[#D9A441]" />
               <span>Request Solar & Power Audit</span>
             </button>
 
             <a
               href={`mailto:${COMPANY_DETAILS.email}`}
-              className="px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold rounded-xl border border-slate-700 transition-all flex items-center justify-center gap-2 text-sm"
+              className="px-6 py-3.5 bg-[#171A1D] hover:bg-[#171A1D]/80 text-[#FFFFFF] font-semibold rounded-[6px] border border-slate-700 transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider hover:border-[#F57C00]"
             >
-              <Mail className="w-4 h-4 text-amber-400" />
-              <span>Email Engineering Team</span>
+              <Mail className="w-4 h-4 text-[#F57C00]" />
+              <span>Email Engineering Desk</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Footer Links */}
+      {/* Main Footer Links (Charcoal Background #171A1D, Primary White, Secondary #B9C0C5, Link Hover #F57C00) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
         {/* Col 1: Brand & Statement */}
         <div className="lg:col-span-4 space-y-4">
           <GenivertLogo variant="light" className="h-10 w-10" />
 
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <p className="text-xs text-[#B9C0C5] leading-relaxed">
             {COMPANY_DETAILS.brandMessage}
           </p>
 
-          <div className="p-3.5 bg-slate-900/90 rounded-xl border border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-400">
-              <Sun className="w-4 h-4 text-amber-400" />
+          <div className="p-4 bg-[#2B3035] rounded-[6px] border border-slate-700/60 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#F57C00]">
+              <Sun className="w-4 h-4 text-[#F57C00]" />
               <span>AD IMPERIUM SOLARIS</span>
             </div>
-            <p className="text-[11px] text-slate-400">
-              The Renewable Energy Transformation Division of Genivert Systems Ltd. Harnessing Uganda’s sunshine to power tomorrow’s institutions.
+            <p className="text-[11px] text-[#B9C0C5] leading-relaxed">
+              Genivert Systems’ flagship solar energy programme, advancing intelligent solar solutions across Village, Education, Hospitality, Petroleum, and Industrial sectors.
             </p>
+            <div className="pt-2 border-t border-slate-700/60 text-[11px] flex items-center justify-between">
+              <span className="text-[#B9C0C5]">Solar Inquiries:</span>
+              <a
+                href={`mailto:${COMPANY_DETAILS.solarEmail}?cc=${COMPANY_DETAILS.email}`}
+                className="text-[#F57C00] hover:text-[#D9A441] hover:underline font-mono font-bold"
+              >
+                {COMPANY_DETAILS.solarEmail}
+              </a>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 pt-1 text-xs text-slate-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>ERA Certified • ISO 9001 / 45001 Aligned</span>
+          <div className="flex items-center gap-3 pt-1 text-xs text-[#B9C0C5]">
+            <ShieldCheck className="w-4 h-4 text-[#C8102E] shrink-0" />
+            <span>ERA Class A Certified • ISO 9001 / 45001 Aligned</span>
           </div>
         </div>
 
         {/* Col 2: Navigation Links */}
         <div className="lg:col-span-2 space-y-3">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-800 pb-2">
-            Quick Links
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-[#2B3035] pb-2">
+            Navigation
           </h4>
-          <ul className="space-y-2 text-xs">
+          <ul className="space-y-2 text-xs text-[#FFFFFF]">
             <li>
-              <button onClick={() => onNavigate('home')} className="hover:text-blue-400 transition-colors">Home</button>
+              <button onClick={() => onNavigate('home')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Home</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('about')} className="hover:text-blue-400 transition-colors">About Us</button>
+              <button onClick={() => onNavigate('about')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">About Us</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('solutions')} className="hover:text-blue-400 transition-colors">Engineering Solutions</button>
+              <button onClick={() => onNavigate('solutions')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Engineering Solutions</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('solaris')} className="text-amber-400 hover:underline font-bold flex items-center gap-1">
+              <button onClick={() => onNavigate('solaris')} className="text-[#F57C00] hover:underline font-bold flex items-center gap-1 cursor-pointer">
                 <span>AD IMPERIUM SOLARIS</span>
               </button>
             </li>
             <li>
-              <button onClick={() => onNavigate('industries')} className="hover:text-blue-400 transition-colors">Industries Served</button>
+              <button onClick={() => onNavigate('industries')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Industries Served</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('projects')} className="hover:text-blue-400 transition-colors">Projects Portfolio</button>
+              <button onClick={() => onNavigate('projects')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Projects Portfolio</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('hsqe')} className="hover:text-blue-400 transition-colors">HSQE System</button>
+              <button onClick={() => onNavigate('hsqe')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">HSQE System</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('resources')} className="hover:text-blue-400 transition-colors">Resources & Downloads</button>
+              <button onClick={() => onNavigate('resources')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Resources & Downloads</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('contact')} className="hover:text-blue-400 transition-colors">Contact Engineering Desk</button>
+              <button onClick={() => onNavigate('contact')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Contact Engineering Desk</button>
             </li>
           </ul>
         </div>
 
         {/* Col 3: Engineering Solutions */}
         <div className="lg:col-span-3 space-y-3">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-800 pb-2">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-[#2B3035] pb-2">
             Core Engineering
           </h4>
-          <ul className="space-y-2 text-xs">
-            <li className="hover:text-white transition-colors">• Electrical Infrastructure & Distribution</li>
-            <li className="hover:text-white transition-colors">• Heavy Generator Systems & ATS Panels</li>
-            <li className="hover:text-white transition-colors">• Online Double Conversion UPS Systems</li>
-            <li className="hover:text-white transition-colors">• Hybrid Solar & Battery Storage (ESS)</li>
-            <li className="hover:text-white transition-colors">• Institutional Solar Thermal Water Heating</li>
-            <li className="hover:text-white transition-colors">• Voltage Regulation & Servo Stabilizers</li>
-            <li className="hover:text-white transition-colors">• Power Factor Correction (PFC) Banks</li>
-            <li className="hover:text-white transition-colors">• ICT & Data Center Cable Networks</li>
+          <ul className="space-y-2 text-xs text-[#B9C0C5]">
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Electrical Infrastructure & Distribution</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Heavy Generator Systems & ATS Panels</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Online Double Conversion UPS Systems</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Hybrid Solar & Battery Storage (ESS)</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Institutional Solar Thermal Water Heating</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Voltage Regulation & Servo Stabilizers</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• Power Factor Correction (PFC) Banks</li>
+            <li className="hover:text-[#F57C00] transition-colors cursor-default">• ICT & Data Center Cable Networks</li>
           </ul>
         </div>
 
         {/* Col 4: Contact & Location */}
         <div className="lg:col-span-3 space-y-3">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-slate-800 pb-2">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-[#2B3035] pb-2">
             Uganda Office & Contact
           </h4>
           <div className="space-y-2.5 text-xs">
             <div className="flex items-start gap-2.5">
-              <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-              <span>{COMPANY_DETAILS.address}</span>
+              <MapPin className="w-4 h-4 text-[#C8102E] shrink-0 mt-0.5" />
+              <span className="text-[#B9C0C5]">{COMPANY_DETAILS.address}</span>
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#F57C00] shrink-0" />
+                <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-[#FFFFFF] hover:text-[#F57C00] hover:underline font-mono">
+                  {COMPANY_DETAILS.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5 pl-6 text-[11px]">
+                <span className="text-[#F57C00] font-bold">Solar Desk:</span>
+                <a href={`mailto:${COMPANY_DETAILS.solarEmail}?cc=${COMPANY_DETAILS.email}`} className="text-[#D9A441] hover:underline font-mono">
+                  {COMPANY_DETAILS.solarEmail}
+                </a>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-              <a href={`mailto:${COMPANY_DETAILS.email}`} className="text-amber-400 hover:underline font-mono">
-                {COMPANY_DETAILS.email}
+              <Phone className="w-4 h-4 text-[#D9A441] shrink-0" />
+              <span className="text-[#B9C0C5]">{COMPANY_DETAILS.phonePrimary} / {COMPANY_DETAILS.phoneSecondary}</span>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <Globe className="w-4 h-4 text-[#F57C00] shrink-0" />
+              <a
+                href={COMPANY_DETAILS.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#FFFFFF] hover:text-[#F57C00] hover:underline font-mono"
+              >
+                www.{COMPANY_DETAILS.domain}
               </a>
-            </div>
-
-            <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>{COMPANY_DETAILS.phonePrimary} / {COMPANY_DETAILS.phoneSecondary}</span>
             </div>
 
             <div className="pt-2 space-y-2">
@@ -184,13 +216,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
                 href={`https://wa.me/${COMPANY_DETAILS.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 rounded-lg border border-emerald-500/30 font-semibold text-xs transition-colors w-full justify-center"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-[#2B3035] hover:bg-[#F57C00] text-white rounded-[6px] border border-slate-700 font-semibold text-xs transition-colors w-full justify-center"
               >
                 <span>WhatsApp: +{COMPANY_DETAILS.whatsappNumber}</span>
               </a>
 
               <div className="pt-1">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
+                <span className="text-[10px] font-bold text-[#B9C0C5] uppercase tracking-wider block mb-1.5">
                   Follow Our Engineering Channels:
                 </span>
                 <div className="flex items-center gap-2">
@@ -198,7 +230,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
                     href={COMPANY_DETAILS.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white rounded-lg border border-slate-800 transition-colors"
+                    className="p-2 bg-[#2B3035] hover:bg-[#C8102E] text-white rounded-[6px] border border-slate-700 transition-colors"
                     title="LinkedIn"
                   >
                     <Linkedin className="w-4 h-4" />
@@ -208,7 +240,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
                     href={COMPANY_DETAILS.socials.youtube}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2 bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white rounded-lg border border-slate-800 transition-colors"
+                    className="p-2 bg-[#2B3035] hover:bg-[#C8102E] text-white rounded-[6px] border border-slate-700 transition-colors"
                     title="YouTube"
                   >
                     <Youtube className="w-4 h-4" />
@@ -218,7 +250,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
                     href={COMPANY_DETAILS.socials.x}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white rounded-lg border border-slate-800 font-bold text-xs transition-colors flex items-center gap-1"
+                    className="px-2.5 py-1.5 bg-[#2B3035] hover:bg-[#2B3035]/80 text-white rounded-[6px] border border-slate-700 font-bold text-xs transition-colors flex items-center gap-1"
                     title="X (Twitter)"
                   >
                     <span className="font-mono">𝕏</span>
@@ -232,14 +264,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
       </div>
 
       {/* SEO Keyword Footer Tag Cloud */}
-      <div className="bg-slate-900/60 border-t border-slate-900 py-6 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#171A1D] border-t border-[#2B3035] py-6 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-2">
-          <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block">
+          <span className="text-[10px] uppercase font-bold text-[#B9C0C5] tracking-wider block">
             East Africa Engineering Capabilities & Solutions Keywords:
           </span>
-          <div className="flex flex-wrap gap-1.5 text-[11px] text-slate-400">
+          <div className="flex flex-wrap gap-1.5 text-[11px] text-[#B9C0C5]">
             {seoKeywords.map((kw, i) => (
-              <span key={i} className="bg-slate-800/80 px-2.5 py-1 rounded border border-slate-700/60 hover:text-white transition-colors">
+              <span key={i} className="bg-[#2B3035] px-2.5 py-1 rounded-[4px] border border-slate-700/60 hover:text-white transition-colors">
                 {kw}
               </span>
             ))}
@@ -248,17 +280,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
       </div>
 
       {/* Copyright Bar */}
-      <div className="bg-slate-950 border-t border-slate-900 py-4 px-4 sm:px-6 lg:px-8 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-[#171A1D] border-t border-[#2B3035] py-4 px-4 sm:px-6 lg:px-8 text-xs text-[#B9C0C5] flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-center justify-between gap-3">
           <span>
             © {new Date().getFullYear()} {COMPANY_DETAILS.name}. All Rights Reserved. Kampala, Uganda | East Africa.
           </span>
-          <div className="flex items-center gap-4">
-            <button onClick={() => onNavigate('hsqe')} className="hover:underline">HSQE Policy</button>
+          <div className="flex items-center gap-4 text-xs">
+            <button onClick={() => onNavigate('hsqe')} className="text-[#B9C0C5] hover:text-[#F57C00] hover:underline cursor-pointer">HSQE Policy</button>
             <span>•</span>
-            <button onClick={() => onNavigate('solaris')} className="hover:underline">Ad Imperium Solaris</button>
+            <button onClick={() => onNavigate('solaris')} className="text-[#B9C0C5] hover:text-[#F57C00] hover:underline cursor-pointer">Ad Imperium Solaris</button>
             <span>•</span>
-            <button onClick={() => onNavigate('contact')} className="hover:underline">Support Desk</button>
+            <button onClick={() => onNavigate('contact')} className="text-[#B9C0C5] hover:text-[#F57C00] hover:underline cursor-pointer">Support Desk</button>
           </div>
         </div>
       </div>

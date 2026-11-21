@@ -5,6 +5,7 @@ export type PageRoute =
   | 'solaris'
   | 'industries'
   | 'projects'
+  | 'bamutakudde'
   | 'hsqe'
   | 'resources'
   | 'contact';
@@ -34,6 +35,23 @@ export interface SolarisSolution {
   image: string;
 }
 
+export interface SolarisPillar {
+  id: 'village' | 'education' | 'hospitality' | 'petroleum' | 'industrial';
+  number: string;
+  code: string;
+  sectorLabel: string;
+  title: string;
+  subtitle: string;
+  overview: string;
+  focusAreas: string[];
+  image: string;
+  imageAlt: string;
+  accentHex: string;
+  assessmentSector: string;
+  storyRoute?: PageRoute;
+  storyLabel?: string;
+}
+
 export interface IndustrySector {
   id: string;
   title: string;
@@ -55,6 +73,7 @@ export interface ProjectCaseStudy {
   clientCategory: string;
   location: string;
   year: string;
+  date?: string;
   capacity: string;
   summary: string;
   challenge: string;
@@ -63,6 +82,8 @@ export interface ProjectCaseStudy {
   tags: string[];
   image: string;
   featured?: boolean;
+  storyRoute?: PageRoute;
+  ctaLabel?: string;
 }
 
 export interface ResourceDocument {

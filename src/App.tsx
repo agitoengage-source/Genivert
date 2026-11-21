@@ -13,32 +13,85 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { SolarisPage } from './pages/SolarisPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { BamutakuddeStoryPage } from './pages/BamutakuddeStoryPage';
 import { HSQEPage } from './pages/HSQEPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { ContactPage } from './pages/ContactPage';
 
 import { RESOURCE_DOCUMENTS } from './data/companyData';
 
+const ROUTE_PATHS: Record<PageRoute, string> = {
+  home: '/',
+  about: '/about',
+  solutions: '/solutions',
+  solaris: '/ad-imperium-solaris',
+  industries: '/industries',
+  projects: '/projects',
+  bamutakudde: '/ad-imperium-solaris/projects/bamutakudde-at-night',
+  hsqe: '/hsqe',
+  resources: '/resources',
+  contact: '/contact'
+};
+
+const getRouteFromPath = (pathname: string): PageRoute => {
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const match = (Object.entries(ROUTE_PATHS) as [PageRoute, string][]).find(
+    ([, path]) => path === normalized
+  );
+  return match ? match[0] : 'home';
+};
+
 export default function App() {
-  const [activeRoute, setActiveRoute] = useState<PageRoute>('home');
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(() =>
+    getRouteFromPath(window.location.pathname)
+  );
+  const [contactInitialSubject, setContactInitialSubject] = useState<string | undefined>(undefined);
   const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
+  const [prefilledSector, setPrefilledSector] = useState<string | undefined>(undefined);
   const [prefilledInput, setPrefilledInput] = useState<SolarAssessmentInput | null>(null);
   const [prefilledResult, setPrefilledResult] = useState<AssessmentResult | null>(null);
 
   const [isBrochureModalOpen, setIsBrochureModalOpen] = useState(false);
   const [selectedDoc, setSelectedDoc] = useState<ResourceDocument | null>(null);
 
-  // Scroll to top when changing route
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveRoute(getRouteFromPath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Scroll to top and sync browser path when changing route
   const handleNavigate = (route: PageRoute) => {
+    if (route !== 'contact') {
+      setContactInitialSubject(undefined);
+    }
     setActiveRoute(route);
+    const targetPath = ROUTE_PATHS[route] || '/';
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ route }, '', targetPath);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenAssessmentModal = () => {
+  const handlePartnerWithBamutakudde = () => {
+    setContactInitialSubject('AD IMPERIUM SOLARIS — Bamutakudde Community Lighting Partnership');
+    setActiveRoute('contact');
+    const targetPath = ROUTE_PATHS.contact;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ route: 'contact' }, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenAssessmentModal = (sector?: string) => {
+    setPrefilledSector(typeof sector === 'string' ? sector : undefined);
     setIsAssessmentModalOpen(true);
   };
 
   const handleOpenAssessmentWithData = (input: SolarAssessmentInput, result: AssessmentResult) => {
+    setPrefilledSector(undefined);
     setPrefilledInput(input);
     setPrefilledResult(result);
     setIsAssessmentModalOpen(true);
@@ -62,7 +115,7 @@ export default function App() {
       <Header
         activeRoute={activeRoute}
         onNavigate={handleNavigate}
-        onRequestAssessment={handleOpenAssessmentModal}
+        onRequestAssessment={() => handleOpenAssessmentModal()}
       />
 
       {/* Main Page Content */}
@@ -78,7 +131,7 @@ export default function App() {
         {activeRoute === 'about' && (
           <AboutPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
             onOpenBrochure={handleOpenDefaultBrochure}
           />
         )}
@@ -86,7 +139,7 @@ export default function App() {
         {activeRoute === 'solutions' && (
           <SolutionsPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
           />
         )}
 
@@ -101,28 +154,35 @@ export default function App() {
         {activeRoute === 'industries' && (
           <IndustriesPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
           />
         )}
 
         {activeRoute === 'projects' && (
           <ProjectsPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
+          />
+        )}
+
+        {activeRoute === 'bamutakudde' && (
+          <BamutakuddeStoryPage
+            onNavigate={handleNavigate}
+            onPartnerWithUs={handlePartnerWithBamutakudde}
           />
         )}
 
         {activeRoute === 'hsqe' && (
           <HSQEPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
           />
         )}
 
         {activeRoute === 'resources' && (
           <ResourcesPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
             onOpenDoc={handleOpenDocModal}
           />
         )}
@@ -130,7 +190,8 @@ export default function App() {
         {activeRoute === 'contact' && (
           <ContactPage
             onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
+            onRequestAssessment={() => handleOpenAssessmentModal()}
+            initialSubject={contactInitialSubject}
           />
         )}
       </main>
@@ -138,7 +199,7 @@ export default function App() {
       {/* Corporate Footer */}
       <Footer
         onNavigate={handleNavigate}
-        onRequestAssessment={handleOpenAssessmentModal}
+        onRequestAssessment={() => handleOpenAssessmentModal()}
       />
 
       {/* Assessment Request Modal */}
@@ -147,6 +208,7 @@ export default function App() {
         onClose={() => setIsAssessmentModalOpen(false)}
         prefilledInput={prefilledInput}
         prefilledResult={prefilledResult}
+        prefilledSector={prefilledSector}
       />
 
       {/* Brochure & Document Viewer Modal */}

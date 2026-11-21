@@ -1,1 +1,161 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Genivert Core Brand System v1.0 */
+  --color-brand-red: #C8102E;
+  --color-brand-red-hover: #A80D26;
+  --color-brand-orange: #F57C00;
+  --color-brand-orange-hover: #D96800;
+  --color-brand-gold: #D9A441;
+  --color-charcoal: #171A1D;
+  --color-graphite: #2B3035;
+  --color-light-grey: #F3F5F6;
+  --color-pure-white: #FFFFFF;
+  --color-tech-blue: #174A6E;
+
+  /* Legacy aliases mapped to formal design system */
+  --color-twilight: #171A1D;
+  --color-forest: #2E7D32;
+  --color-saffron: #F57C00;
+  --color-antiquegold: #D9A441;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #171A1D;
+  background-color: #FFFFFF;
+}
+
+/* Signature Genivert 3-stop Brand Gradient: Red -> Orange -> Gold */
+.bg-genivert-gradient {
+  background: linear-gradient(135deg, #C8102E 0%, #F57C00 52%, #D9A441 100%);
+}
+
+.text-genivert-gradient {
+  background: linear-gradient(135deg, #C8102E 0%, #F57C00 52%, #D9A441 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Dark Energy Gradient */
+.bg-dark-energy {
+  background: linear-gradient(145deg, #171A1D 0%, #2B3035 100%);
+}
+
+/* Genivert Signature Accent Line (Thin visual ribbon) */
+.genivert-signature-line {
+  height: 2px;
+  background: linear-gradient(90deg, #C8102E 0%, #F57C00 55%, #D9A441 100%);
+}
+
+.genivert-signature-line-thick {
+  height: 3px;
+  background: linear-gradient(90deg, #C8102E 0%, #F57C00 55%, #D9A441 100%);
+}
+
+/* Engineering Technical Pattern (Subtle grid / circuit watermark) */
+.bg-engineering-grid {
+  background-image: radial-gradient(rgba(23, 26, 29, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-engineering-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Primary Brand Button */
+.btn-primary {
+  background-color: #C8102E;
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 14px 22px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 200ms ease;
+  box-shadow: 0 2px 4px rgba(200, 16, 46, 0.15);
+}
+.btn-primary:hover {
+  background-color: #A80D26;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(200, 16, 46, 0.25);
+}
+
+/* Secondary Brand Button */
+.btn-secondary {
+  background-color: transparent;
+  color: #C8102E;
+  border: 1.5px solid #C8102E;
+  border-radius: 6px;
+  padding: 13px 21px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 200ms ease;
+}
+.btn-secondary:hover {
+  background-color: #C8102E;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Solar / Energy Button */
+.btn-solar {
+  background-color: #F57C00;
+  color: #FFFFFF;
+  border-radius: 6px;
+  padding: 14px 22px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 200ms ease;
+  box-shadow: 0 2px 4px rgba(245, 124, 0, 0.2);
+}
+.btn-solar:hover {
+  background-color: #D96800;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(245, 124, 0, 0.3);
+}
+
+/* Dark-Background Button */
+.btn-dark-bg {
+  background-color: #FFFFFF;
+  color: #171A1D;
+  border-radius: 6px;
+  padding: 14px 22px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 200ms ease;
+}
+.btn-dark-bg:hover {
+  background-color: #F57C00;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Standard Engineering Card Hover */
+.engineering-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7E9;
+  border-radius: 10px;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.engineering-card:hover {
+  transform: translateY(-4px);
+  border-color: #C8102E;
+  box-shadow: 0 10px 25px -5px rgba(23, 26, 29, 0.08), 0 8px 10px -6px rgba(23, 26, 29, 0.04);
+}
+

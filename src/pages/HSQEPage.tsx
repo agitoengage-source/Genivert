@@ -22,48 +22,51 @@ export const HSQEPage: React.FC<HSQEPageProps> = ({
   onRequestAssessment
 }) => {
   return (
-    <div className="space-y-16 pb-12">
+    <div className="space-y-16 pb-12 bg-white text-[#171A1D]">
       {/* HEADER BANNER */}
-      <section className="bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-emerald-500/30">
-        <div className="max-w-7xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 bg-emerald-900/60 px-3 py-1 rounded-full text-xs font-bold text-emerald-300 uppercase tracking-widest border border-emerald-500/30">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+      <section className="relative bg-[#171A1D] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-[#2B3035] overflow-hidden bg-engineering-grid-dark">
+        <div className="relative z-10 max-w-7xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 bg-[#2B3035] px-3.5 py-1.5 rounded-[4px] text-xs font-bold text-[#F57C00] uppercase tracking-widest border border-slate-700">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#F57C00]" />
             Corporate Governance & Safety
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
             {HSQE_POLICIES.title}
           </h1>
-          <p className="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed">
+          <p className="text-slate-300 text-base sm:text-lg max-w-3xl leading-relaxed font-normal">
             Positioning health, high-voltage safety, engineering quality, and environmental stewardship as core pillars of every Genivert Systems operation.
           </p>
         </div>
+
+        {/* Signature Line */}
+        <div className="absolute bottom-0 left-0 right-0 genivert-signature-line" />
       </section>
 
       {/* POLICY STATEMENT */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white dark:bg-slate-900 p-8 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 space-y-6">
+        <div className="bg-white p-8 rounded-[10px] shadow-sm border border-[#E5E7E9] space-y-6">
           <div className="flex items-center gap-3">
-            <div className="p-3 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-2xl">
+            <div className="p-3 bg-[#F3F5F6] text-[#C8102E] rounded-[6px] border border-[#E5E7E9]">
               <HardHat className="w-8 h-8" />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 tracking-wider">
+              <span className="text-xs font-bold uppercase text-[#C8102E] tracking-wider">
                 Corporate HSQE Commitment
               </span>
-              <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-2xl font-bold text-[#171A1D]">
                 Zero Harm & High-Voltage Operational Safety Policy
               </h2>
             </div>
           </div>
 
-          <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+          <p className="text-[#4B535A] text-base leading-relaxed font-normal">
             {HSQE_POLICIES.statement}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
             {HSQE_POLICIES.commitments.map((comm, idx) => (
-              <div key={idx} className="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+              <div key={idx} className="bg-[#F3F5F6] p-4 rounded-[6px] border border-[#E5E7E9] flex items-start gap-2.5 text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
                 <span>{comm}</span>
               </div>
             ))}
@@ -74,10 +77,10 @@ export const HSQEPage: React.FC<HSQEPageProps> = ({
       {/* FOUR PILLARS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto">
-          <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest block mb-1">
+          <span className="text-xs font-bold text-[#C8102E] uppercase tracking-widest block mb-1">
             Integrated Management System
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#171A1D]">
             The 4 Pillars of Genivert HSQE Excellence
           </h2>
         </div>
@@ -86,18 +89,18 @@ export const HSQEPage: React.FC<HSQEPageProps> = ({
           {HSQE_POLICIES.pillars.map((pillar, idx) => (
             <div
               key={idx}
-              className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-lg border border-slate-200 dark:border-slate-800 space-y-3"
+              className="bg-white p-8 rounded-[10px] shadow-sm border border-[#E5E7E9] space-y-3 hover:border-[#C8102E]/40 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center font-black text-lg">
+                <div className="w-10 h-10 bg-[#C8102E]/10 text-[#C8102E] rounded-[6px] flex items-center justify-center font-bold text-lg border border-[#C8102E]/20">
                   0{idx + 1}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="text-xl font-bold text-[#171A1D]">
                   {pillar.title}
                 </h3>
               </div>
 
-              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed pl-13">
+              <p className="text-[#4B535A] text-sm leading-relaxed pl-13 font-normal">
                 {pillar.desc}
               </p>
             </div>
@@ -107,9 +110,10 @@ export const HSQEPage: React.FC<HSQEPageProps> = ({
 
       {/* REGULATORY ACCREDITATIONS & PERMIT SYSTEMS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-slate-950 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl space-y-8">
+        <div className="bg-[#171A1D] text-white rounded-[10px] p-8 sm:p-12 border border-[#2B3035] shadow-xl space-y-8 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C8102E] via-[#F57C00] to-[#D9A441]" />
           <div className="max-w-2xl">
-            <span className="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1">
+            <span className="text-xs font-bold text-[#F57C00] uppercase tracking-widest block mb-1">
               Regulatory Compliance
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -118,38 +122,38 @@ export const HSQEPage: React.FC<HSQEPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <Award className="w-8 h-8 text-amber-400 mb-2" />
+            <div className="bg-[#2B3035] p-6 rounded-[8px] border border-slate-700 space-y-2">
+              <Award className="w-8 h-8 text-[#D9A441] mb-2" />
               <h4 className="font-bold text-white text-base">Class A ERA License</h4>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-300 font-normal">
                 Certified by the Electricity Regulatory Authority of Uganda to execute high-voltage electrical installations without capacity ceiling.
               </p>
             </div>
 
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <FileCheck2 className="w-8 h-8 text-blue-400 mb-2" />
+            <div className="bg-[#2B3035] p-6 rounded-[8px] border border-slate-700 space-y-2">
+              <FileCheck2 className="w-8 h-8 text-[#F57C00] mb-2" />
               <h4 className="font-bold text-white text-base">Permit-to-Work (PTW)</h4>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-300 font-normal">
                 Strict energized connection protocols including Lock-Out/Tag-Out (LOTO) isolation, insulated arc-flash protection, and certified site supervisors.
               </p>
             </div>
 
-            <div className="bg-slate-900 p-6 rounded-2xl border border-slate-800 space-y-2">
-              <Leaf className="w-8 h-8 text-emerald-400 mb-2" />
+            <div className="bg-[#2B3035] p-6 rounded-[8px] border border-slate-700 space-y-2">
+              <Leaf className="w-8 h-8 text-[#2E7D32] mb-2" />
               <h4 className="font-bold text-white text-base">Carbon Offset Auditing</h4>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-300 font-normal">
                 Tracking every kWh produced by AD IMPERIUM SOLARIS microgrids to supply validated carbon reduction metrics for ESG reporting.
               </p>
             </div>
           </div>
 
-          <div className="pt-4 flex justify-between items-center border-t border-slate-800">
-            <span className="text-xs text-slate-400">
+          <div className="pt-4 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-[#2B3035]">
+            <span className="text-xs text-slate-300 font-normal">
               Need our site safety manual for a tender pre-qualification?
             </span>
             <button
               onClick={() => onNavigate('contact')}
-              className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer"
+              className="btn-primary py-3 px-6 rounded-[6px] text-xs uppercase tracking-wider transition-all cursor-pointer"
             >
               Request HSQE Manual Copy
             </button>
