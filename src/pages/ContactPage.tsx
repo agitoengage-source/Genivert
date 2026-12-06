@@ -63,6 +63,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
     `Hello Genivert Systems Engineering Team, I would like to inquire regarding power solutions for my organization.`
   )}`;
 
+  const solarWhatsappLink = `https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}?text=${encodeURIComponent(
+    `Hello Genivert Systems — AD IMPERIUM SOLARIS Team, I would like to inquire regarding a Solar Readiness Assessment or solar energy solution.`
+  )}`;
+
   return (
     <div className="space-y-16 pb-12 bg-white text-[#171A1D]">
       {/* HEADER BANNER */}
@@ -129,7 +133,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       >
                         {COMPANY_DETAILS.solarEmail}
                       </a>
-                      <span className="text-[11px] text-[#B9C0C5]">Dedicated desk for commercial & institutional solar proposals</span>
+                      <a
+                        href={solarWhatsappLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#F57C00] hover:text-white hover:underline font-mono text-xs font-bold block mt-1"
+                      >
+                        WhatsApp: {COMPANY_DETAILS.solarPhone}
+                      </a>
+                      <span className="text-[11px] text-[#B9C0C5] block mt-0.5">Dedicated desk for commercial &amp; institutional solar proposals</span>
                     </div>
                   </div>
                 </div>
@@ -137,10 +149,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-[#2E7D32] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-white text-sm">Phone & WhatsApp Lines:</strong>
-                    <span>Primary: {COMPANY_DETAILS.phonePrimary}</span>
+                    <strong className="block text-white text-sm">Phone &amp; WhatsApp Lines:</strong>
+                    <span>Corporate Line: {COMPANY_DETAILS.phonePrimary}</span>
                     <br />
-                    <span>Secondary: {COMPANY_DETAILS.phoneSecondary}</span>
+                    <span>AD Imperium Solaris WhatsApp: <strong className="text-[#D9A441] font-mono">{COMPANY_DETAILS.solarPhone}</strong></span>
                   </div>
                 </div>
 
@@ -168,7 +180,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#2B3035] space-y-3">
+              <div className="pt-2 border-t border-[#2B3035] space-y-2.5">
                 <a
                   href={whatsappLink}
                   target="_blank"
@@ -176,7 +188,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   className="w-full py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold rounded-[6px] transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider shadow-sm"
                 >
                   <MessageSquare className="w-4 h-4" />
-                  <span>Connect Directly via WhatsApp</span>
+                  <span>Corporate WhatsApp ({COMPANY_DETAILS.phonePrimary})</span>
+                </a>
+
+                <a
+                  href={solarWhatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 bg-[#F57C00] hover:bg-[#E06D00] text-white font-bold rounded-[6px] transition-all flex items-center justify-center gap-2 text-xs uppercase tracking-wider shadow-sm"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                  <span>AD IMPERIUM SOLARIS WhatsApp ({COMPANY_DETAILS.solarPhone})</span>
                 </a>
 
                 <div className="pt-2">
@@ -264,19 +286,32 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   </p>
                 )}
 
-                <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
                   {isSolarInquiry && (
-                    <a
-                      href={solarMailto}
-                      className="btn-solar text-xs uppercase tracking-wider py-3 px-6 rounded-[6px] flex items-center gap-2"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>Open Pre-filled Email (solar@)</span>
-                    </a>
+                    <>
+                      <a
+                        href={solarMailto}
+                        className="btn-solar text-xs uppercase tracking-wider py-3 px-5 rounded-[6px] flex items-center gap-2"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>Open Pre-filled Email (solar@)</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}?text=${encodeURIComponent(
+                          `Hello AD IMPERIUM SOLARIS Team, I submitted an inquiry for ${formData.organization || formData.name} (${formData.sector}) — ${formData.subject}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="py-3 px-5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold rounded-[6px] transition-all flex items-center gap-2 text-xs uppercase tracking-wider"
+                      >
+                        <MessageSquare className="w-4 h-4" />
+                        <span>WhatsApp {COMPANY_DETAILS.solarPhone}</span>
+                      </a>
+                    </>
                   )}
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="btn-secondary text-xs uppercase tracking-wider py-3 px-6 rounded-[6px] cursor-pointer"
+                    className="btn-secondary text-xs uppercase tracking-wider py-3 px-5 rounded-[6px] cursor-pointer"
                   >
                     Send Another Inquiry
                   </button>

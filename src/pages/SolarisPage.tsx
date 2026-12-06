@@ -62,13 +62,22 @@ export const SolarisPage: React.FC<SolarisPageProps> = ({
               <span className="text-xs text-[#B9C0C5] block">
                 Flagship Solar Energy Programme · {COMPANY_DETAILS.positioningStatement}
               </span>
-              <div className="pt-1.5 border-t border-slate-700 text-xs">
+              <div className="pt-1.5 border-t border-slate-700 text-xs flex flex-col md:items-end gap-1">
                 <a
                   href={`mailto:${COMPANY_DETAILS.solarEmail}?cc=${COMPANY_DETAILS.email}`}
                   className="inline-flex items-center gap-1.5 text-[#D9A441] hover:text-[#F57C00] font-mono font-bold transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#F57C00]" />
                   <span>{COMPANY_DETAILS.solarEmail}</span>
+                </a>
+                <a
+                  href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-[#F57C00] font-mono font-bold transition-colors"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>WhatsApp: {COMPANY_DETAILS.solarPhone}</span>
                 </a>
               </div>
             </div>
@@ -454,12 +463,24 @@ export const SolarisPage: React.FC<SolarisPageProps> = ({
                 <Mail className="w-4 h-4 text-[#F57C00]" />
                 <span>Email solar@genivertsystems.com</span>
               </a>
+
+              <a
+                href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}?text=${encodeURIComponent(
+                  `Hello AD IMPERIUM SOLARIS Team, we would like to request a Solar Readiness Assessment (Estimated Solar PV: ~${estimatedSolarKW} kWp, Storage: ~${estimatedBatteryKWh} kWh).`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-6 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold rounded-[6px] text-xs uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-4 h-4" />
+                <span>WhatsApp {COMPANY_DETAILS.solarPhone}</span>
+              </a>
             </div>
 
-            <div className="text-center text-xs text-[#B9C0C5] max-w-xl mx-auto flex items-center justify-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#F57C00]"></span>
+            <div className="text-center text-xs text-[#B9C0C5] max-w-2xl mx-auto flex items-center justify-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#F57C00] shrink-0"></span>
               <span>
-                All AD IMPERIUM SOLARIS programme inquiries are directly routed to <strong className="text-[#D9A441] font-mono">{COMPANY_DETAILS.solarEmail}</strong> and mirrored to corporate dispatch (<span className="font-mono text-slate-300">{COMPANY_DETAILS.email}</span>).
+                All AD IMPERIUM SOLARIS programme inquiries are routed to <strong className="text-[#D9A441] font-mono">{COMPANY_DETAILS.solarEmail}</strong> (CC <span className="font-mono text-slate-300">{COMPANY_DETAILS.email}</span>) and WhatsApp <strong className="text-emerald-400 font-mono">{COMPANY_DETAILS.solarPhone}</strong>.
               </span>
             </div>
           </div>

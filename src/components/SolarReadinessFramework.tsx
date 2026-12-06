@@ -133,8 +133,19 @@ export const SolarReadinessFramework: React.FC<SolarReadinessFrameworkProps> = (
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                  <span>{COMPANY_DETAILS.solarEmail}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <span>{COMPANY_DETAILS.solarEmail}</span>
+                    <span aria-hidden="true">·</span>
+                    <a
+                      href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-emerald-400 hover:underline font-mono"
+                    >
+                      WhatsApp {COMPANY_DETAILS.solarPhone}
+                    </a>
+                  </div>
                   <button
                     type="button"
                     onClick={() => onNavigate('solutions')}

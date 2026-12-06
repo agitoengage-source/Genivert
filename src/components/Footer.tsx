@@ -96,14 +96,27 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
             <p className="text-[11px] text-[#B9C0C5] leading-relaxed">
               Genivert Systems’ flagship solar energy programme, advancing intelligent solar solutions across Village, Education, Hospitality, Petroleum, and Industrial sectors.
             </p>
-            <div className="pt-2 border-t border-slate-700/60 text-[11px] flex items-center justify-between">
-              <span className="text-[#B9C0C5]">Solar Inquiries:</span>
-              <a
-                href={`mailto:${COMPANY_DETAILS.solarEmail}?cc=${COMPANY_DETAILS.email}`}
-                className="text-[#F57C00] hover:text-[#D9A441] hover:underline font-mono font-bold"
-              >
-                {COMPANY_DETAILS.solarEmail}
-              </a>
+            <div className="pt-2 border-t border-slate-700/60 text-[11px] space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#B9C0C5]">Solar Inquiries:</span>
+                <a
+                  href={`mailto:${COMPANY_DETAILS.solarEmail}?cc=${COMPANY_DETAILS.email}`}
+                  className="text-[#F57C00] hover:text-[#D9A441] hover:underline font-mono font-bold"
+                >
+                  {COMPANY_DETAILS.solarEmail}
+                </a>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#B9C0C5]">Solar WhatsApp:</span>
+                <a
+                  href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#D9A441] hover:text-[#F57C00] hover:underline font-mono font-bold"
+                >
+                  {COMPANY_DETAILS.solarPhone}
+                </a>
+              </div>
             </div>
           </div>
 
@@ -194,9 +207,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <Phone className="w-4 h-4 text-[#D9A441] shrink-0" />
-              <span className="text-[#B9C0C5]">{COMPANY_DETAILS.phonePrimary} / {COMPANY_DETAILS.phoneSecondary}</span>
+            <div className="flex items-start gap-2.5">
+              <Phone className="w-4 h-4 text-[#D9A441] shrink-0 mt-0.5" />
+              <div className="text-[#B9C0C5] space-y-0.5">
+                <div>Corporate: {COMPANY_DETAILS.phonePrimary}</div>
+                <div>AD Imperium Solaris: <span className="text-[#D9A441] font-mono">{COMPANY_DETAILS.solarPhone}</span></div>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -216,9 +232,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
                 href={`https://wa.me/${COMPANY_DETAILS.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3 py-2 bg-[#2B3035] hover:bg-[#F57C00] text-white rounded-[6px] border border-slate-700 font-semibold text-xs transition-colors w-full justify-center"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-[#2B3035] hover:bg-[#C8102E] text-white rounded-[6px] border border-slate-700 font-semibold text-xs transition-colors w-full justify-center"
               >
-                <span>WhatsApp: +{COMPANY_DETAILS.whatsappNumber}</span>
+                <span>Corporate WhatsApp: +{COMPANY_DETAILS.whatsappNumber}</span>
+              </a>
+              <a
+                href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 bg-[#2B3035] hover:bg-[#F57C00] text-[#D9A441] hover:text-white rounded-[6px] border border-[#F57C00]/40 font-semibold text-xs transition-colors w-full justify-center"
+              >
+                <span>AD IMPERIUM SOLARIS WhatsApp: +{COMPANY_DETAILS.solarWhatsappNumber}</span>
               </a>
 
               <div className="pt-1">

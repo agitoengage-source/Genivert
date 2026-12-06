@@ -18,7 +18,7 @@ import { HSQEPage } from './pages/HSQEPage';
 import { ResourcesPage } from './pages/ResourcesPage';
 import { ContactPage } from './pages/ContactPage';
 
-import { RESOURCE_DOCUMENTS } from './data/companyData';
+import { RESOURCE_DOCUMENTS, SOLARIS_PILLARS } from './data/companyData';
 
 const ROUTE_PATHS: Record<PageRoute, string> = {
   home: '/',
@@ -33,21 +33,69 @@ const ROUTE_PATHS: Record<PageRoute, string> = {
   contact: '/contact'
 };
 
+const ASSESSMENT_ENTRY_PATHS = ['/request-assessment', '/solar-readiness-assessment'];
+
 const getRouteFromPath = (pathname: string): PageRoute => {
   const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (ASSESSMENT_ENTRY_PATHS.includes(normalized)) {
+    return 'solaris';
+  }
   const match = (Object.entries(ROUTE_PATHS) as [PageRoute, string][]).find(
     ([, path]) => path === normalized
   );
   return match ? match[0] : 'home';
 };
 
+const getInitialAssessmentState = (pathname: string, search: string) => {
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(search);
+  const sectorParam = params.get('sector')?.toLowerCase();
+  const matchedPillar = sectorParam
+    ? SOLARIS_PILLARS.find(
+        (p) => p.id.toLowerCase() === sectorParam || p.sectorLabel.toLowerCase().includes(sectorParam)
+      )
+    : undefined;
+
+  const shouldOpen =
+    ASSESSMENT_ENTRY_PATHS.includes(normalized) ||
+    params.get('assessment') === 'true' ||
+    params.get('assessment') === '1';
+
+  return {
+    shouldOpen,
+    sector: matchedPillar?.assessmentSector
+  };
+};
+
+const getInitialContactSubject = (pathname: string, search: string): string | undefined => {
+  const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (normalized !== '/contact') return undefined;
+  const params = new URLSearchParams(search);
+  const topic = params.get('topic')?.toLowerCase();
+  if (topic === 'bamutakudde') {
+    return 'AD IMPERIUM SOLARIS — Bamutakudde Community Lighting Partnership';
+  }
+  if (topic === 'sra') {
+    return 'Solar Readiness Assessment (SRA) — AD IMPERIUM SOLARIS';
+  }
+  return undefined;
+};
+
 export default function App() {
+  const initialAssessment = getInitialAssessmentState(window.location.pathname, window.location.search);
+
   const [activeRoute, setActiveRoute] = useState<PageRoute>(() =>
     getRouteFromPath(window.location.pathname)
   );
-  const [contactInitialSubject, setContactInitialSubject] = useState<string | undefined>(undefined);
-  const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState(false);
-  const [prefilledSector, setPrefilledSector] = useState<string | undefined>(undefined);
+  const [contactInitialSubject, setContactInitialSubject] = useState<string | undefined>(() =>
+    getInitialContactSubject(window.location.pathname, window.location.search)
+  );
+  const [isAssessmentModalOpen, setIsAssessmentModalOpen] = useState<boolean>(
+    initialAssessment.shouldOpen
+  );
+  const [prefilledSector, setPrefilledSector] = useState<string | undefined>(
+    initialAssessment.sector
+  );
   const [prefilledInput, setPrefilledInput] = useState<SolarAssessmentInput | null>(null);
   const [prefilledResult, setPrefilledResult] = useState<AssessmentResult | null>(null);
 
@@ -56,7 +104,14 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setActiveRoute(getRouteFromPath(window.location.pathname));
+      const nextRoute = getRouteFromPath(window.location.pathname);
+      setActiveRoute(nextRoute);
+      const nextAssessment = getInitialAssessmentState(window.location.pathname, window.location.search);
+      setIsAssessmentModalOpen(nextAssessment.shouldOpen);
+      setPrefilledSector(nextAssessment.sector);
+      setContactInitialSubject(
+        getInitialContactSubject(window.location.pathname, window.location.search)
+      );
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);

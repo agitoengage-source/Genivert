@@ -157,7 +157,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ activeRoute }) => {
         },
         {
           '@type': 'ContactPoint',
-          telephone: COMPANY_DETAILS.phonePrimary,
+          telephone: COMPANY_DETAILS.solarPhone,
           email: COMPANY_DETAILS.solarEmail,
           contactType: 'AD IMPERIUM SOLARIS inquiries',
           areaServed: 'UG'

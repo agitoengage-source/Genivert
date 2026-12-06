@@ -592,6 +592,15 @@ Thank you Genevat Solutions (Rubaga) for this partnership.
               >
                 {COMPANY_DETAILS.solarEmail}
               </a>
+              {' '}or WhatsApp{' '}
+              <a
+                href={`https://wa.me/${COMPANY_DETAILS.solarWhatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-[#F57C00] font-mono underline underline-offset-2"
+              >
+                {COMPANY_DETAILS.solarPhone}
+              </a>
               .
             </p>
           </div>

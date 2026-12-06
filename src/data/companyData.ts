@@ -58,6 +58,8 @@ export const COMPANY_DETAILS = {
   phonePrimary: '+256 788 946795',
   phoneSecondary: '+256 788 946795',
   whatsappNumber: '256788946795',
+  solarPhone: '+256 703 365422',
+  solarWhatsappNumber: '256703365422',
   address: 'Plot 679 Block 1-4 Mengo Hill, Kampala, Uganda',
   poBox: 'P.O. Box, Kampala, Uganda',
   operatingHours: 'Mon - Fri: 8:00 AM - 6:00 PM | 24/7 Emergency Response Line',
@@ -123,7 +125,7 @@ export const COMPANY_DETAILS = {
     usage: 'H1, H2, H3, Body, Navigation, Buttons, Project Information, Forms'
   },
   socials: {
-    linkedin: 'https://www.linkedin.com/company/135275144/admin/dashboard/',
+    linkedin: 'https://www.linkedin.com/company/135275144/',
     youtube: 'https://www.youtube.com/@genivertsystems',
     x: 'https://x.com/GenivertSystems'
   },
