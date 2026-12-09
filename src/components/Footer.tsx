@@ -25,16 +25,16 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment }) => {
   const seoKeywords = [
+    'Hospital engineering maintenance Uganda',
+    'Biomedical equipment maintenance',
+    'Generator servicing Uganda',
+    'Commercial HVAC maintenance',
+    'Cold-chain equipment servicing',
+    'Institutional engineering services',
+    'Preventive maintenance Uganda',
     'Commercial solar Uganda',
-    'Solar systems for schools in Uganda',
-    'Hotel solar power solutions',
-    'Petrol station solar systems',
-    'Industrial solar power and battery storage',
-    'Solar readiness assessment Uganda',
     'Hybrid inverter and backup power systems',
-    'Solar street and security lighting',
-    'Electrical engineering Uganda',
-    'Generator maintenance & UPS Uganda'
+    'Solar readiness assessment Uganda'
   ];
 
   return (
@@ -129,37 +129,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onRequestAssessment 
         {/* Col 2: Navigation Links */}
         <div className="lg:col-span-2 space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white border-b border-[#2B3035] pb-2">
-            Navigation
+            Projects &amp; Site
           </h4>
           <ul className="space-y-2 text-xs text-[#FFFFFF]">
             <li>
-              <button onClick={() => onNavigate('home')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Home</button>
+              <button onClick={() => onNavigate('current-contracts')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Current Contracts</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('about')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">About Us</button>
+              <button onClick={() => onNavigate('institutional-experience')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Institutional Experience</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('solutions')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Engineering Solutions</button>
+              <button onClick={() => onNavigate('projects')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Completed Projects</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('solaris')} className="text-[#F57C00] hover:underline font-bold flex items-center gap-1 cursor-pointer">
+              <button onClick={() => onNavigate('engineering-capabilities')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Engineering Capabilities</button>
+            </li>
+            <li>
+              <button onClick={() => onNavigate('solaris')} className="text-[#F57C00] hover:underline font-bold flex items-center gap-1 cursor-pointer text-left">
                 <span>AD IMPERIUM SOLARIS</span>
               </button>
             </li>
             <li>
-              <button onClick={() => onNavigate('industries')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Industries Served</button>
+              <button onClick={() => onNavigate('solutions')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Engineering Solutions</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('projects')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Projects Portfolio</button>
+              <button onClick={() => onNavigate('hsqe')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">HSQE System</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('hsqe')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">HSQE System</button>
+              <button onClick={() => onNavigate('contact')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer text-left">Contact Desk</button>
             </li>
             <li>
-              <button onClick={() => onNavigate('resources')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Resources & Downloads</button>
-            </li>
-            <li>
-              <button onClick={() => onNavigate('contact')} className="text-[#FFFFFF] hover:text-[#F57C00] transition-colors cursor-pointer">Contact Engineering Desk</button>
+              <button onClick={() => onNavigate('projects-admin')} className="text-[#B9C0C5] hover:text-[#D9A441] transition-colors cursor-pointer text-left">Contract Admin Portal</button>
             </li>
           </ul>
         </div>

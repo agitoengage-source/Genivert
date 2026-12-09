@@ -63,6 +63,40 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ activeRoute }) => {
         title = 'Completed Projects | Institutional Solar & Critical Power Case Studies';
         desc =
           'Explore completed microgrids, hospital medical UPS installations, community solar street lighting, and industrial power quality engineering projects across East Africa.';
+        keywords =
+          'Hospital engineering maintenance Uganda, institutional engineering services, preventive maintenance, Commercial solar Uganda, Medical UPS Kampala';
+        break;
+      case 'current-contracts':
+        title = 'Current Contracts | Hospital & Institutional Engineering Maintenance - Genivert';
+        desc =
+          'Verified public registry of current and verification-pending hospital engineering maintenance, cold-chain servicing, and clinical HVAC contracts in Uganda.';
+        keywords =
+          'Hospital engineering maintenance Uganda, cold-chain equipment servicing, commercial HVAC maintenance, institutional engineering services, preventive maintenance';
+        break;
+      case 'institutional-experience':
+        title = 'Selected Institutional Experience | Biomedical, Generator & HVAC Maintenance Uganda';
+        desc =
+          'Documented institutional engineering maintenance across national referral hospitals and specialist clinical centers covering biomedical theatre, laboratory, HVAC, cold-chain, generator, and laundry systems.';
+        keywords =
+          'Hospital engineering maintenance Uganda, biomedical equipment maintenance, generator servicing Uganda, commercial HVAC maintenance, cold-chain equipment servicing, preventive maintenance';
+        break;
+      case 'engineering-capabilities':
+        title = 'Engineering Capabilities | Hospital, Biomedical, HVAC, Cold-Chain & Generator Maintenance';
+        desc =
+          'Institutional engineering services in Uganda covering biomedical equipment maintenance, commercial HVAC, cold-chain equipment servicing, generator servicing, and preventive maintenance.';
+        keywords =
+          'Hospital engineering maintenance Uganda, biomedical equipment maintenance, generator servicing Uganda, commercial HVAC maintenance, cold-chain equipment servicing, institutional engineering services, preventive maintenance';
+        break;
+      case 'project-detail':
+        title = 'Project Dossier | Genivert Systems Limited Institutional Engineering';
+        desc =
+          'Detailed scope of engineering services, maintenance methodology, verified status, and technical capabilities delivered by Genivert Systems Limited.';
+        keywords =
+          'Hospital engineering maintenance Uganda, biomedical equipment maintenance, institutional engineering services, preventive maintenance';
+        break;
+      case 'projects-admin':
+        title = 'Contract Administration & Protected Register | Genivert Systems Limited';
+        desc = 'Authorised Genivert Systems Limited project content management workspace.';
         break;
       case 'bamutakudde':
         title = 'Bamutakudde Solar Street Lighting Project | Genivert Systems';
@@ -90,6 +124,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ activeRoute }) => {
     }
 
     document.title = title;
+    upsertMeta('name', 'robots', activeRoute === 'projects-admin' ? 'noindex, nofollow' : 'index, follow');
 
     const canonicalBaseUrl = COMPANY_DETAILS.websiteUrl;
     const normalizedPath =

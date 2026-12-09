@@ -5,6 +5,11 @@ export type PageRoute =
   | 'solaris'
   | 'industries'
   | 'projects'
+  | 'current-contracts'
+  | 'institutional-experience'
+  | 'engineering-capabilities'
+  | 'project-detail'
+  | 'projects-admin'
   | 'bamutakudde'
   | 'hsqe'
   | 'resources'
@@ -120,3 +125,99 @@ export interface AssessmentResult {
   feasibilityScore: number;
   readinessCategory: 'High Solar Potential' | 'Optimal Hybrid Candidate' | 'Custom Infrastructure Upgrade Needed';
 }
+
+export type ContractStatus =
+  | 'Requires Execution & Service Confirmation'
+  | 'Commencement & Execution Verification Pending'
+  | 'Withheld — Provider Verification Required'
+  | 'Confirmed Active'
+  | 'Documented Institutional Engagement'
+  | 'Completed — Moved to Experience'
+  | 'On Hold';
+
+export type ProjectSectionCategory =
+  | 'current-contract'
+  | 'institutional-experience'
+  | 'completed-project';
+
+export interface ContractExtension {
+  id: string;
+  reference: string;
+  extensionType: 'Renewal' | 'Addendum' | 'Scope Variation';
+  startDate: string;
+  endDate: string;
+  verificationStatus: 'Confirmed' | 'Pending Verification' | 'Withheld — Discrepancy Unresolved';
+  notes: string;
+}
+
+export interface ApprovedPhotoAsset {
+  id: string;
+  src: string;
+  caption: string;
+  alt: string;
+}
+
+export type VisualPlateTheme =
+  | 'cold-chain'
+  | 'hvac-ecu'
+  | 'biomedical-theatre'
+  | 'lab-ophthalmology'
+  | 'generator-power'
+  | 'laundry-systems'
+  | 'solar-microgrid';
+
+export interface InstitutionalProjectRecord {
+  id: string;
+  slug: string;
+  sectionCategory: ProjectSectionCategory;
+  clientInstitution: string;
+  location: string;
+  title: string;
+  engineeringDiscipline: string;
+  contractReference: string;
+  referenceDisclosedPublicly: boolean;
+  verifiedCommencementDate: string;
+  verifiedEndDate?: string;
+  verifiedContractPeriod: string;
+  status: ContractStatus;
+  published: boolean;
+  requiresProviderResolution?: boolean;
+  visualTheme: VisualPlateTheme;
+  approvedPhotos: ApprovedPhotoAsset[];
+  // Required 9-section detail view & concise summary fields
+  briefScope: string;
+  projectOverview: string;
+  backgroundAndContext: string;
+  scopeOfServices: string[];
+  technicalResponsibilities: string[];
+  maintenanceApproach: string[];
+  capabilitiesDemonstrated: string[];
+  extensions: ContractExtension[];
+  linkedExperienceOrder?: number;
+  updatedAt: string;
+}
+
+export interface AdminEvidenceRecord {
+  id: string;
+  projectId: string;
+  clientInstitution: string;
+  contractTitle: string;
+  contractReference: string;
+  agreementType: 'Contract Agreement' | 'Framework Contract' | 'Addendum' | 'Completion Certificate' | 'Service Report';
+  confidentialContractAmountUGX: string;
+  documentDateRecorded: string;
+  signatoryVerificationNote: string;
+  discrepancyFlag?: string;
+  discrepancyResolved?: boolean;
+  internalComplianceNotes: string;
+  sourceArchiveReference: string;
+  serviceReportLogCount: number;
+  completionCertificateStatus: 'On File' | 'In Progress' | 'Not Applicable (Ongoing/Pending)';
+}
+
+export interface ProjectsRegistryState {
+  disciplines: string[];
+  projects: InstitutionalProjectRecord[];
+  evidenceRegister: AdminEvidenceRecord[];
+}
+

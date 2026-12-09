@@ -17,18 +17,49 @@ import {
 } from 'lucide-react';
 import { PROJECTS_PORTFOLIO, COMPANY_DETAILS } from '../data/companyData';
 import { PageRoute, ProjectCaseStudy } from '../types';
+import { ProjectsSubNav } from '../components/ProjectsSubNav';
+import { MaintenancePartnerCTA } from '../components/MaintenancePartnerCTA';
+import { useProjectsRegistry } from '../hooks/useProjectsRegistry';
 
 interface ProjectsPageProps {
   onNavigate: (route: PageRoute) => void;
+  onViewProject?: (slug: string) => void;
   onRequestAssessment: () => void;
 }
 
 export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   onNavigate,
+  onViewProject,
   onRequestAssessment
 }) => {
+  const { projects: registryProjects } = useProjectsRegistry();
   const [selectedTag, setSelectedTag] = useState<string>('all');
   const [activeModalProject, setActiveModalProject] = useState<ProjectCaseStudy | null>(null);
+
+  const customCompletedProjects: ProjectCaseStudy[] = registryProjects
+    .filter(
+      (p) =>
+        p.sectionCategory === 'completed-project' &&
+        p.published &&
+        !p.requiresProviderResolution
+    )
+    .map((p) => ({
+      id: p.slug,
+      title: p.title,
+      clientCategory: p.clientInstitution,
+      location: p.location,
+      year: p.verifiedCommencementDate || p.updatedAt.slice(0, 4),
+      capacity: p.engineeringDiscipline,
+      summary: p.briefScope,
+      challenge: p.backgroundAndContext,
+      solutionProvided: p.scopeOfServices[0] || p.projectOverview,
+      results: p.capabilitiesDemonstrated,
+      tags: [p.engineeringDiscipline],
+      image: p.approvedPhotos[0]?.src || '',
+      featured: false
+    }));
+
+  const combinedCompletedPortfolio = [...customCompletedProjects, ...PROJECTS_PORTFOLIO];
 
   const tags = [
     { id: 'all', label: 'All Projects' },
@@ -43,8 +74,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const featuredProject = PROJECTS_PORTFOLIO.find(p => p.featured) || PROJECTS_PORTFOLIO[0];
 
   const filteredProjects = selectedTag === 'all'
-    ? PROJECTS_PORTFOLIO
-    : PROJECTS_PORTFOLIO.filter(p => p.tags.includes(selectedTag));
+    ? combinedCompletedPortfolio
+    : combinedCompletedPortfolio.filter(p => p.tags.includes(selectedTag));
 
   // Category label styling helper based on specification #28
   const getCategoryBadgeStyle = (category: string) => {
@@ -66,6 +97,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
   return (
     <div className="bg-[#FFFFFF] min-h-screen text-[#171A1D]">
+      <ProjectsSubNav activeRoute="projects" onNavigate={onNavigate} />
       {/* 30. PROJECT PAGE HERO (Flagship Visual Benchmark) */}
       <section className="relative bg-[#171A1D] text-white pt-20 pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-engineering-grid-dark border-b border-[#2B3035]">
         {/* Subtle Dark Energy Glow */}
@@ -283,94 +315,118 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
       {/* 25, 26, 27. PROJECT CARDS GRID (Image-Led, 16:10, 10px radius, hover 1.03) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((proj) => (
-            <article
-              key={proj.id}
-              className="engineering-card overflow-hidden flex flex-col justify-between group"
-            >
-              {/* IMAGE (55–65% visual weight, approx 16:10 aspect ratio) */}
-              <div
-                onClick={() => proj.storyRoute ? onNavigate(proj.storyRoute) : setActiveModalProject(proj)}
-                className="relative w-full aspect-[16/10] overflow-hidden bg-slate-900 cursor-pointer"
+          {filteredProjects.map((proj) => {
+            const handleOpenCard = () => {
+              if (proj.storyRoute) {
+                onNavigate(proj.storyRoute);
+              } else if (onViewProject) {
+                onViewProject(proj.id);
+              } else {
+                setActiveModalProject(proj);
+              }
+            };
+
+            return (
+              <article
+                key={proj.id}
+                className="engineering-card overflow-hidden flex flex-col justify-between group"
               >
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  referrerPolicy="no-referrer"
-                  className={`w-full h-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03] ${
-                    proj.storyRoute ? 'object-[center_35%]' : 'object-center'
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171A1D]/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                {/* IMAGE (55–65% visual weight, approx 16:10 aspect ratio) */}
+                <div
+                  onClick={handleOpenCard}
+                  className="relative w-full aspect-[16/10] overflow-hidden bg-[#171A1D] cursor-pointer"
+                >
+                  {proj.image ? (
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03] ${
+                        proj.storyRoute ? 'object-[center_35%]' : 'object-center'
+                      }`}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col justify-end p-4 text-white bg-engineering-grid-dark">
+                      <span className="text-xs font-semibold text-[#F57C00]">{proj.capacity}</span>
+                      <span className="text-xs text-slate-300">{proj.clientCategory}</span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171A1D]/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
-                {/* Capacity badge over image */}
-                <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#171A1D]/90 backdrop-blur-sm text-white border border-slate-700 text-[11px] font-bold rounded-[4px]">
-                  {proj.capacity}
-                </span>
-
-                {/* Subtle top indicator */}
-                <div className="absolute top-3 left-3">
-                  <span className="px-2.5 py-1 bg-white/95 text-[#171A1D] text-[10px] font-bold tracking-wider uppercase rounded-[4px] shadow-sm">
-                    {proj.date || proj.year}
+                  {/* Capacity badge over image */}
+                  <span className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#171A1D]/90 backdrop-blur-sm text-white border border-slate-700 text-[11px] font-bold rounded-[4px]">
+                    {proj.capacity}
                   </span>
-                </div>
-              </div>
 
-              {/* Card Body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2.5">
-                  {/* CATEGORY LABEL (Section 28) */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-[4px] border ${getCategoryBadgeStyle(
-                        proj.clientCategory
-                      )}`}
+                  {/* Subtle top indicator */}
+                  <div className="absolute top-3 left-3">
+                    <span className="px-2.5 py-1 bg-white/95 text-[#171A1D] text-[10px] font-bold tracking-wider uppercase rounded-[4px] shadow-sm">
+                      {proj.date || proj.year}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2.5">
+                    {/* CATEGORY LABEL (Section 28) */}
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[11px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-[4px] border ${getCategoryBadgeStyle(
+                          proj.clientCategory
+                        )}`}
+                      >
+                        {proj.clientCategory}
+                      </span>
+                      <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-[#C8102E]" />
+                        {proj.location}
+                      </span>
+                    </div>
+
+                    {/* PROJECT TITLE */}
+                    <h3
+                      onClick={handleOpenCard}
+                      className="text-base sm:text-lg font-bold text-[#171A1D] group-hover:text-[#C8102E] transition-colors leading-snug line-clamp-2 cursor-pointer"
                     >
-                      {proj.clientCategory}
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-[#C8102E]" />
-                      {proj.location}
-                    </span>
+                      {proj.title}
+                    </h3>
+
+                    {/* SHORT DESCRIPTION */}
+                    <p className="text-xs sm:text-sm text-[#4B535A] line-clamp-3 leading-relaxed">
+                      {proj.summary}
+                    </p>
                   </div>
 
-                  {/* PROJECT TITLE */}
-                  <h3
-                    onClick={() => proj.storyRoute ? onNavigate(proj.storyRoute) : setActiveModalProject(proj)}
-                    className="text-base sm:text-lg font-bold text-[#171A1D] group-hover:text-[#C8102E] transition-colors leading-snug line-clamp-2 cursor-pointer"
-                  >
-                    {proj.title}
-                  </h3>
+                  {/* Key Result Highlight */}
+                  <div className="pt-2 border-t border-[#E5E7E9] space-y-3">
+                    <div className="flex items-start gap-1.5 text-xs text-slate-700">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#F57C00] shrink-0 mt-0.5" />
+                      <span className="line-clamp-1 font-medium">{proj.results[0]}</span>
+                    </div>
 
-                  {/* SHORT DESCRIPTION */}
-                  <p className="text-xs sm:text-sm text-[#4B535A] line-clamp-3 leading-relaxed">
-                    {proj.summary}
-                  </p>
-                </div>
-
-                {/* Key Result Highlight */}
-                <div className="pt-2 border-t border-[#E5E7E9] space-y-3">
-                  <div className="flex items-start gap-1.5 text-xs text-slate-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#F57C00] shrink-0 mt-0.5" />
-                    <span className="line-clamp-1 font-medium">{proj.results[0]}</span>
+                    {/* VIEW PROJECT / READ PROJECT STORY CTA BUTTON */}
+                    <button
+                      onClick={handleOpenCard}
+                      className={`w-full text-xs uppercase tracking-wider py-2.5 cursor-pointer justify-center ${
+                        proj.storyRoute ? 'btn-solar' : 'btn-secondary'
+                      }`}
+                    >
+                      <span>{proj.ctaLabel || 'View Project'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
-
-                  {/* VIEW PROJECT / READ PROJECT STORY CTA BUTTON */}
-                  <button
-                    onClick={() => proj.storyRoute ? onNavigate(proj.storyRoute) : setActiveModalProject(proj)}
-                    className={`w-full text-xs uppercase tracking-wider py-2.5 cursor-pointer justify-center ${
-                      proj.storyRoute ? 'btn-solar' : 'btn-secondary'
-                    }`}
-                  >
-                    <span>{proj.ctaLabel || 'View Project Case Study'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
+
+      <MaintenancePartnerCTA
+        onNavigate={onNavigate}
+        onRequestAssessment={onRequestAssessment}
+      />
 
       {/* DETAILED CASE STUDY MODAL */}
       {activeModalProject && (

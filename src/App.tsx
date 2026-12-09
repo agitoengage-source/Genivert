@@ -6,6 +6,8 @@ import { SEOHead } from './components/SEOHead';
 import { AssessmentModal } from './components/Modals/AssessmentModal';
 import { BrochureViewerModal } from './components/Modals/BrochureViewerModal';
 
+import { ProjectsRegistryProvider } from './hooks/useProjectsRegistry';
+
 // Pages
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -13,6 +15,11 @@ import { SolutionsPage } from './pages/SolutionsPage';
 import { SolarisPage } from './pages/SolarisPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
+import { CurrentContractsPage } from './pages/CurrentContractsPage';
+import { InstitutionalExperiencePage } from './pages/InstitutionalExperiencePage';
+import { EngineeringCapabilitiesPage } from './pages/EngineeringCapabilitiesPage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { ProjectsAdminPage } from './pages/ProjectsAdminPage';
 import { BamutakuddeStoryPage } from './pages/BamutakuddeStoryPage';
 import { HSQEPage } from './pages/HSQEPage';
 import { ResourcesPage } from './pages/ResourcesPage';
@@ -27,6 +34,11 @@ const ROUTE_PATHS: Record<PageRoute, string> = {
   solaris: '/ad-imperium-solaris',
   industries: '/industries',
   projects: '/projects',
+  'current-contracts': '/projects/current-contracts',
+  'institutional-experience': '/projects/institutional-experience',
+  'engineering-capabilities': '/projects/capabilities',
+  'project-detail': '/projects/detail',
+  'projects-admin': '/projects/admin',
   bamutakudde: '/ad-imperium-solaris/projects/bamutakudde-at-night',
   hsqe: '/hsqe',
   resources: '/resources',
@@ -35,15 +47,29 @@ const ROUTE_PATHS: Record<PageRoute, string> = {
 
 const ASSESSMENT_ENTRY_PATHS = ['/request-assessment', '/solar-readiness-assessment'];
 
-const getRouteFromPath = (pathname: string): PageRoute => {
+const parseLocationRoute = (
+  pathname: string
+): { route: PageRoute; projectSlug?: string } => {
   const normalized = pathname.toLowerCase().replace(/\/+$/, '') || '/';
   if (ASSESSMENT_ENTRY_PATHS.includes(normalized)) {
-    return 'solaris';
+    return { route: 'solaris' };
   }
-  const match = (Object.entries(ROUTE_PATHS) as [PageRoute, string][]).find(
-    ([, path]) => path === normalized
+  if (normalized === '/projects/completed') {
+    return { route: 'projects' };
+  }
+  const exactMatch = (Object.entries(ROUTE_PATHS) as [PageRoute, string][]).find(
+    ([route, path]) => route !== 'project-detail' && path === normalized
   );
-  return match ? match[0] : 'home';
+  if (exactMatch) {
+    return { route: exactMatch[0] };
+  }
+  if (normalized.startsWith('/projects/')) {
+    const slugSegment = pathname.replace(/^\/projects\//i, '').replace(/\/+$/, '');
+    if (slugSegment) {
+      return { route: 'project-detail', projectSlug: slugSegment };
+    }
+  }
+  return { route: 'home' };
 };
 
 const getInitialAssessmentState = (pathname: string, search: string) => {
@@ -83,9 +109,11 @@ const getInitialContactSubject = (pathname: string, search: string): string | un
 
 export default function App() {
   const initialAssessment = getInitialAssessmentState(window.location.pathname, window.location.search);
+  const initialParsed = parseLocationRoute(window.location.pathname);
 
-  const [activeRoute, setActiveRoute] = useState<PageRoute>(() =>
-    getRouteFromPath(window.location.pathname)
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(initialParsed.route);
+  const [activeProjectSlug, setActiveProjectSlug] = useState<string>(
+    initialParsed.projectSlug || ''
   );
   const [contactInitialSubject, setContactInitialSubject] = useState<string | undefined>(() =>
     getInitialContactSubject(window.location.pathname, window.location.search)
@@ -104,8 +132,11 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      const nextRoute = getRouteFromPath(window.location.pathname);
-      setActiveRoute(nextRoute);
+      const parsed = parseLocationRoute(window.location.pathname);
+      setActiveRoute(parsed.route);
+      if (parsed.projectSlug) {
+        setActiveProjectSlug(parsed.projectSlug);
+      }
       const nextAssessment = getInitialAssessmentState(window.location.pathname, window.location.search);
       setIsAssessmentModalOpen(nextAssessment.shouldOpen);
       setPrefilledSector(nextAssessment.sector);
@@ -126,6 +157,16 @@ export default function App() {
     const targetPath = ROUTE_PATHS[route] || '/';
     if (window.location.pathname !== targetPath) {
       window.history.pushState({ route }, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleViewProject = (slug: string) => {
+    setActiveProjectSlug(slug);
+    setActiveRoute('project-detail');
+    const targetPath = `/projects/${slug}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ route: 'project-detail', slug }, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -163,115 +204,157 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
-      <SEOHead activeRoute={activeRoute} />
+    <ProjectsRegistryProvider>
+      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950">
+        <SEOHead activeRoute={activeRoute} />
 
-      {/* Corporate Header */}
-      <Header
-        activeRoute={activeRoute}
-        onNavigate={handleNavigate}
-        onRequestAssessment={() => handleOpenAssessmentModal()}
-      />
+        {/* Corporate Header */}
+        <Header
+          activeRoute={activeRoute}
+          onNavigate={handleNavigate}
+          onRequestAssessment={() => handleOpenAssessmentModal()}
+        />
 
-      {/* Main Page Content */}
-      <main className="flex-1">
-        {activeRoute === 'home' && (
-          <HomePage
-            onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
-            onOpenAuditWithData={handleOpenAssessmentWithData}
-          />
-        )}
+        {/* Main Page Content */}
+        <main className="flex-1">
+          {activeRoute === 'home' && (
+            <HomePage
+              onNavigate={handleNavigate}
+              onRequestAssessment={handleOpenAssessmentModal}
+              onOpenAuditWithData={handleOpenAssessmentWithData}
+            />
+          )}
 
-        {activeRoute === 'about' && (
-          <AboutPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-            onOpenBrochure={handleOpenDefaultBrochure}
-          />
-        )}
+          {activeRoute === 'about' && (
+            <AboutPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+              onOpenBrochure={handleOpenDefaultBrochure}
+            />
+          )}
 
-        {activeRoute === 'solutions' && (
-          <SolutionsPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-          />
-        )}
+          {activeRoute === 'solutions' && (
+            <SolutionsPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'solaris' && (
-          <SolarisPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={handleOpenAssessmentModal}
-            onOpenAuditWithData={handleOpenAssessmentWithData}
-          />
-        )}
+          {activeRoute === 'solaris' && (
+            <SolarisPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={handleOpenAssessmentModal}
+              onOpenAuditWithData={handleOpenAssessmentWithData}
+            />
+          )}
 
-        {activeRoute === 'industries' && (
-          <IndustriesPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-          />
-        )}
+          {activeRoute === 'industries' && (
+            <IndustriesPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'projects' && (
-          <ProjectsPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-          />
-        )}
+          {activeRoute === 'projects' && (
+            <ProjectsPage
+              onNavigate={handleNavigate}
+              onViewProject={handleViewProject}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'bamutakudde' && (
-          <BamutakuddeStoryPage
-            onNavigate={handleNavigate}
-            onPartnerWithUs={handlePartnerWithBamutakudde}
-          />
-        )}
+          {activeRoute === 'current-contracts' && (
+            <CurrentContractsPage
+              onNavigate={handleNavigate}
+              onViewProject={handleViewProject}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'hsqe' && (
-          <HSQEPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-          />
-        )}
+          {activeRoute === 'institutional-experience' && (
+            <InstitutionalExperiencePage
+              onNavigate={handleNavigate}
+              onViewProject={handleViewProject}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'resources' && (
-          <ResourcesPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-            onOpenDoc={handleOpenDocModal}
-          />
-        )}
+          {activeRoute === 'engineering-capabilities' && (
+            <EngineeringCapabilitiesPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-        {activeRoute === 'contact' && (
-          <ContactPage
-            onNavigate={handleNavigate}
-            onRequestAssessment={() => handleOpenAssessmentModal()}
-            initialSubject={contactInitialSubject}
-          />
-        )}
-      </main>
+          {activeRoute === 'project-detail' && (
+            <ProjectDetailPage
+              slug={activeProjectSlug}
+              onNavigate={handleNavigate}
+              onViewProject={handleViewProject}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
 
-      {/* Corporate Footer */}
-      <Footer
-        onNavigate={handleNavigate}
-        onRequestAssessment={() => handleOpenAssessmentModal()}
-      />
+          {activeRoute === 'projects-admin' && (
+            <ProjectsAdminPage
+              onNavigate={handleNavigate}
+              onViewProject={handleViewProject}
+            />
+          )}
 
-      {/* Assessment Request Modal */}
-      <AssessmentModal
-        isOpen={isAssessmentModalOpen}
-        onClose={() => setIsAssessmentModalOpen(false)}
-        prefilledInput={prefilledInput}
-        prefilledResult={prefilledResult}
-        prefilledSector={prefilledSector}
-      />
+          {activeRoute === 'bamutakudde' && (
+            <BamutakuddeStoryPage
+              onNavigate={handleNavigate}
+              onPartnerWithUs={handlePartnerWithBamutakudde}
+            />
+          )}
 
-      {/* Brochure & Document Viewer Modal */}
-      <BrochureViewerModal
-        isOpen={isBrochureModalOpen}
-        onClose={() => setIsBrochureModalOpen(false)}
-        document={selectedDoc}
-      />
-    </div>
+          {activeRoute === 'hsqe' && (
+            <HSQEPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+            />
+          )}
+
+          {activeRoute === 'resources' && (
+            <ResourcesPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+              onOpenDoc={handleOpenDocModal}
+            />
+          )}
+
+          {activeRoute === 'contact' && (
+            <ContactPage
+              onNavigate={handleNavigate}
+              onRequestAssessment={() => handleOpenAssessmentModal()}
+              initialSubject={contactInitialSubject}
+            />
+          )}
+        </main>
+
+        {/* Corporate Footer */}
+        <Footer
+          onNavigate={handleNavigate}
+          onRequestAssessment={() => handleOpenAssessmentModal()}
+        />
+
+        {/* Assessment Request Modal */}
+        <AssessmentModal
+          isOpen={isAssessmentModalOpen}
+          onClose={() => setIsAssessmentModalOpen(false)}
+          prefilledInput={prefilledInput}
+          prefilledResult={prefilledResult}
+          prefilledSector={prefilledSector}
+        />
+
+        {/* Brochure & Document Viewer Modal */}
+        <BrochureViewerModal
+          isOpen={isBrochureModalOpen}
+          onClose={() => setIsBrochureModalOpen(false)}
+          document={selectedDoc}
+        />
+      </div>
+    </ProjectsRegistryProvider>
   );
 }
